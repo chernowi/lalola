@@ -15,7 +15,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #b50e02; /* Updated background color */
+    background-color: #eb3326; /* Updated background color */
     position: relative;
     transition: margin-left 0.3s; /* Smooth transition for when menu opens */
     padding-bottom: 60px; /* Added space for the fixed footer */
@@ -65,26 +65,41 @@ img {
     object-fit: contain;
 }
 
-/* Styles for the main logo on index.html */
+/* Styles for the main logo and home page */
 #mainLogo {
-    max-width: 80%; /* Larger max-width */
-    max-height: 80vh; /* Larger max-height */
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    max-width: 80%;
+    max-height: 50vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 
-/* Ensure mainContent on index page allows for absolute positioning of the logo */
+/* Ensure mainContent on index page allows for flex positioning */
 .main-content-index {
     width: 100%;
     height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative; /* Needed for absolute positioning of children */
+    position: relative;
 }
 
+/* Container for home page content */
+.home-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Home page title styling */
+.home-title {
+    font-size: 3em;
+    color: #000;
+    margin-top: 30px;
+}
 
 /* Side Menu Styles */
 .side-menu {
@@ -195,6 +210,66 @@ img {
 
 .gallery img:hover {
     transform: scale(1.05); /* Slight zoom effect on hover */
+    cursor: pointer;
+}
+
+/* Modal/Lightbox Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    animation: slideIn 0.3s ease-in-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translate(-50%, -40%);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2001;
+    transition: color 0.2s;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+    color: #fff;
 }
 
 /* Footer Styles */

@@ -28,3 +28,40 @@ window.onclick = function(event) {
 
 // Disable right-click on the entire document
 document.addEventListener('contextmenu', event => event.preventDefault());
+
+// Lightbox functionality for gallery images
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeBtn = document.querySelector('.modal-close');
+    
+    // Get all gallery images
+    const galleryImages = document.querySelectorAll('.gallery img');
+    
+    // Add click event to each gallery image
+    galleryImages.forEach(image => {
+        image.addEventListener('click', function() {
+            modal.style.display = 'block';
+            modalImg.src = this.src;
+        });
+    });
+    
+    // Close modal when close button is clicked
+    closeBtn?.addEventListener('click', function() {
+        modal.style.display = 'none';
+    });
+    
+    // Close modal when clicking outside the image
+    modal?.addEventListener('click', function(event) {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && modal?.style.display === 'block') {
+            modal.style.display = 'none';
+        }
+    });
+});

@@ -7,12 +7,13 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="lalola_blanco.png" type="image/png">
 </head>
-<body style="background-color: #b50e02; display: block; text-align: center; overflow-y: auto;">
+<body style="background-color: #eb3326; display: block; text-align: center; overflow-y: auto;">
     <div id="mySideMenu" class="side-menu">
         <a href="javascript:void(0)" class="close-btn" onclick="closeNav()">&times;</a>
         <a href="index.html">Home</a>
         <a href="tatus.html">Tatus</a>
         <a href="libretas.html">Libretas</a>
+        <a href="samarretes.html">Samarretes</a>
     </div>
 
     <div class="menu-icon" onclick="openNav()">
@@ -32,6 +33,13 @@
         <img src="images/libretas/chile en mis manos 14.jpg" alt="Libreta Chile en mis manos 14">
         <img src="images/libretas/chile en mis manos 15.jpg" alt="Libreta Chile en mis manos 15">
     </div>
+    
+    <!-- Modal for image lightbox -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage" src="" alt="">
+    </div>
+
     <!-- Add more content as needed -->
     <script src="script.js"></script>
     <footer>

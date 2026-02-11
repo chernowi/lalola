@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samarretes - Lalola</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="lalola_blanco.png" type="image/png">
+</head>
+<body style="background-color: #eb3326; display: block; text-align: center; overflow-y: auto;">
+    <div id="mySideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="close-btn" onclick="closeNav()">&times;</a>
+        <a href="index.html">Home</a>
+        <a href="tatus.html">Tatus</a>
+        <a href="libretas.html">Libretas</a>
+        <a href="samarretes.html">Samarretes</a>
+    </div>
+
+    <div class="menu-icon" onclick="openNav()">
+        <img src="menu_icon.png" alt="Menu" style="width: 100%; height: 100%; object-fit: contain;">
+    </div>
+
+    <h1>Samarretes</h1>
+    <div class="gallery">
+        <img src="images/samarretes/ruptura.JPG" alt="Samarreta 1">
+    </div>
+    
+    <!-- Modal for image lightbox -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage" src="" alt="">
+    </div>
+
+    <!-- Add more content as needed -->
+    <script src="script.js"></script>
+    <footer>
+        <p>&copy; 2025 Lalola. All rights reserved. <a href="copyright.html">Copyright Disclaimer</a></p>
+    </footer>
+</body>
+</html>
