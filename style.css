@@ -1,69 +1,158 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
-
-/* Basic reset and full viewport setup */
-html, body {
-    width: 100%; /* Ensure full width */
-    height: 100%; /* Ensure full height */
-    margin: 0;
-    padding: 0; /* Reset padding */
-    overflow: hidden; /* Prevents scrollbars on html and body by default */
-    box-sizing: border-box;
-    font-family: 'Anton', sans-serif; /* Apply Anton font globally */
-}
-
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #eb3326; /* Updated background color */
-    position: relative;
-    transition: margin-left 0.3s; /* Smooth transition for when menu opens */
-    padding-bottom: 60px; /* Added space for the fixed footer */
-    text-transform: uppercase; /* Add this line */
-}
-
-/* Removed the keyframes for the background color animation */
-
-/* Styles for the menu icon */
+/* Estilo para el icono del menú */
 .menu-icon {
-    position: fixed; /* Or absolute, depending on your layout needs */
-    top: 20px;
-    left: 20px;
-    z-index: 1001; /* Ensure it's above other content but below the side menu */
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    width: 6.08cm; /* 3.2cm * 1.9 = 6.08cm */
+    height: 6.08cm;
+    z-index: 1001;
     cursor: pointer;
-    width: 100px; /* Increased width */
-    height: 100px; /* Increased height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-
 .menu-icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    transition: filter 0.2s, transform 0.2s;
 }
-
-/* Basic responsive adjustments for the menu icon if needed */
-@media (max-width: 600px) {
-    .menu-icon {
-        top: 15px;
-        left: 15px;
-        width: 90px; /* Increased width for mobile */
-        height: 90px; /* Increased height for mobile */
-    }
-    .menu-icon div {
-        height: 3px;
-        margin: 4px 0;
-    }
+.menu-icon:hover img {
+    content: url('images/home/menu/icono menu 2.PNG');
+    transform: scale(2.052); /* 1.08 * 1.9 = 2.052 */
 }
-
-img {
-    display: block;
-    max-width: 70%; /* Increased max-width */
-    max-height: 70vh; /* Increased max-height */
-    box-sizing: border-box;
+body {
+    background: #ff3434;
+    margin: 0;
+    font-family: 'Anton', Arial, sans-serif;
+}
+.tatus-title-video {
+    width: 100vw;
+    min-height: 120px;
+    background: #ff3434;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+.tatus-title-video video {
+    width: 100%;
+    max-width: 600px;
     height: auto;
-    width: auto;
-    object-fit: contain;
+    margin: 0 auto;
+    display: block;
 }
+/* Galería tatus: 4 por fila, sin márgenes, bordes puntiagudos */
+.gallery-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    width: 100vw;
+    max-width: 100vw;
+}
+.gallery-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: stretch;
+    gap: 0;
+    width: 100vw;
+}
+.gallery-item {
+    position: relative;
+    width: 25vw;
+    height: calc(25vw * 1.05);
+    min-width: 180px;
+    min-height: 180px;
+    max-width: 400px;
+    max-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+    cursor: pointer;
+    margin: 0;
+    border: none;
+}
+.gallery-item img,
+.gallery-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.gallery-item video {
+    position: absolute;
+    top: 0; left: 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+.gallery-item.hovered video {
+    opacity: 1;
+    pointer-events: auto;
+}
+.gallery-item.hovered img {
+    opacity: 0;
+}
+/* Modal styles */
+.tatus-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.85);
+    z-index: 9999;
+}
+.tatus-modal-content {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    background: #fff;
+}
+.tatus-modal-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #fff;
+    font-size: 3em;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10001;
+    transition: color 0.2s;
+}
+.tatus-modal-close:hover {
+    color: #ff2d2d;
+}
+.tatus-modal-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3em;
+    color: #fff;
+    background: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10001;
+    user-select: none;
+    transition: background 0.2s;
+}
+
+.tatus-modal-arrow-left { left: 40px; }
+.tatus-modal-arrow-right { right: 40px; }
+.tatus-modal-arrow:hover { background: rgba(0,0,0,0.6); }
 
 /* Styles for the main logo and home page */
 #mainLogo {
