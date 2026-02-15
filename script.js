@@ -56,6 +56,7 @@ const tatusData = [
 
 function createGallery() {
     const grid = document.getElementById('galleryGrid');
+    if (!grid) return;
     grid.innerHTML = '';
     for(let i=0; i<tatusData.length; i+=4) {
         const row = document.createElement('div');
@@ -109,7 +110,7 @@ function openTatusModal(item) {
     const vid = document.getElementById('tatusModalVideo');
     const arrowL = document.getElementById('tatusModalArrowLeft');
     const arrowR = document.getElementById('tatusModalArrowRight');
-    img.src = `images/tatus/fets/${item.idx}/${item.img}`;
+    img.src = `images/tatus/fets/${item.idx}/${item.color}`;
     img.style.display = 'block';
     vid.style.display = 'none';
     arrowL.style.display = 'none';
@@ -161,13 +162,31 @@ function closeTatusModal() {
 }
 document.addEventListener('DOMContentLoaded',function(){
     createGallery();
-    document.getElementById('tatusModalClose').onclick = closeTatusModal;
-    document.getElementById('tatusModalArrowRight').onclick = showTatusModalVideo;
-    document.getElementById('tatusModalArrowLeft').onclick = showTatusModalImage;
-    document.getElementById('tatusModal').onclick = function(e){
+    var tatusModalCloseEl = document.getElementById('tatusModalClose');
+    var tatusModalArrowRightEl = document.getElementById('tatusModalArrowRight');
+    var tatusModalArrowLeftEl = document.getElementById('tatusModalArrowLeft');
+    var tatusModalEl = document.getElementById('tatusModal');
+    if (tatusModalCloseEl) tatusModalCloseEl.onclick = closeTatusModal;
+    if (tatusModalArrowRightEl) tatusModalArrowRightEl.onclick = showTatusModalVideo;
+    if (tatusModalArrowLeftEl) tatusModalArrowLeftEl.onclick = showTatusModalImage;
+    if (tatusModalEl) tatusModalEl.onclick = function(e){
         if(e.target===this) closeTatusModal();
     };
     document.addEventListener('keydown',function(e){
-        if(e.key==='Escape') closeTatusModal();
+        var modal = document.getElementById('tatusModal');
+        if(modal && modal.style.display !== 'none') {
+            if(e.key==='Escape') closeTatusModal();
+        }
     });
+});
+
+// --- Scroll-based menu icon transition ---
+window.addEventListener('scroll', function() {
+    var menuIcon = document.getElementById('menu-icon');
+    if (!menuIcon) return;
+    if (window.scrollY > 80) {
+        menuIcon.classList.add('scrolled');
+    } else {
+        menuIcon.classList.remove('scrolled');
+    }
 });
