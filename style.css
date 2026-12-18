@@ -87,6 +87,50 @@ body {
     margin: 0 auto;
     display: block;
 }
+/* Portada: el gat al centre i, a la dreta i una mica més amunt, el banner del calendari (enllaç a Calendaris) */
+.portada {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+}
+.portada-gat {
+    width: 90vw;
+    height: 90vh;
+    object-fit: contain;
+    background: var(--vermell);
+    display: block;
+}
+.portada-banner {
+    position: absolute;
+    right: 5vw;
+    top: 14vh;
+    display: block;
+    width: 29vw;
+    max-width: 460px;
+    min-width: 190px;
+    animation: banner-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.6s both;
+}
+.portada-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.2s;
+}
+.portada-banner:hover img { transform: rotate(-3deg) scale(1.05); }
+@keyframes banner-pop {
+    from { transform: scale(0) rotate(-12deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .portada-banner { animation: none; }
+}
+@media (max-width: 768px) {
+    .portada-banner { right: 4vw; top: 12vh; width: 52vw; min-width: 0; }
+}
+
 /* Vídeos amb fons vermell (gat de la portada, títol de Tatus).
    El vermell que porten els vídeos no és exactament el de la web.
    Els convertim a negre sobre blanc i els "multipliquem" sobre el fons:
@@ -243,10 +287,7 @@ body {
 .conte-llibre {
     position: relative;
     background: #fff;
-    border: 3px solid #111;
-    border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
-    box-shadow: 8px 10px 0 #111;
-    padding: 10px;
+    padding: 0;
     aspect-ratio: 3508 / 2480;
     overflow: hidden;
 }
@@ -317,8 +358,15 @@ body {
     background: #000;
 }
 .conte-video video { width: 100%; height: 100%; display: block; background: #000; }
+/* La icona del menú no ha de tapar el conte: a l'ordinador, marge als costats */
+@media (min-width: 769px) {
+    .conte { padding-left: 200px; padding-right: 200px; max-width: 1500px; }
+}
+/* Al mòbil, la icona es queda a dalt de tot (no segueix en baixar) */
 @media (max-width: 768px) {
-    .conte-llibre { padding: 4px; box-shadow: 5px 6px 0 #111; }
+    body[data-menu-quiet] .menu-icon { position: absolute; }
+}
+@media (max-width: 768px) {
     .conte-miniatures { grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .conte-fletxa img { width: 44px; height: 44px; }
 }
@@ -824,4 +872,65 @@ footer a:hover {
     .tatus-title-video video {
         max-width: 90%;
     }
+}
+/* ===== Icones d'Instagram i correu (cantonada de dalt a la dreta) ===== */
+.xarxes {
+    position: fixed;
+    top: 26px;
+    right: 26px;
+    z-index: 1001;
+    display: flex;
+    gap: 14px;
+}
+.xarxes a {
+    display: block;
+    width: 46px;
+    height: 46px;
+    color: #111;
+    transition: transform 0.15s;
+}
+.xarxes a:hover { transform: rotate(-8deg) scale(1.12); }
+.xarxes a:nth-child(2):hover { transform: rotate(8deg) scale(1.12); }
+.xarxes svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.xarxes svg .ple { fill: currentColor; stroke: none; }
+@media (max-width: 768px) {
+    .xarxes { top: 18px; right: 16px; gap: 10px; }
+    .xarxes a { width: 36px; height: 36px; }
+    body[data-menu-quiet] .xarxes { position: absolute; }
+}
+
+/* Avís quan es copia el correu */
+.avis-correu {
+    position: fixed;
+    left: 50%;
+    bottom: 70px;
+    transform: translate(-50%, 20px) rotate(-2deg);
+    background: #111;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    text-align: center;
+    padding: 14px 22px;
+    border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
+    z-index: 3000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.avis-correu.visible { opacity: 1; transform: translate(-50%, 0) rotate(-2deg); }
+
+/* Punt volat del menú (Il·lustracions): que es vegi i separi les eles */
+.punt-volat {
+    display: inline-block;
+    margin: 0 0.08em;
+    transform: scale(1.6);
 }

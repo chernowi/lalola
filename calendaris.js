@@ -10,27 +10,15 @@ const CALENDARI = {
     recollida: 'Barcelona o Ribes',          // PENDENT: llocs exactes de recollida
     mida: 'DIN A3',
     quan: 'Les comandes es preparen al desembre. Si el reculls, la Lola t\'avisarà quan estigui a punt; si te l\'enviem, surt per correu durant els dies següents.',
-    contacte: { text: '@lalola', url: 'https://instagram.com/' },   // PENDENT: Instagram o correu de la Lola
+    contacte: { text: '@holasoclalola_', url: 'https://www.instagram.com/holasoclalola_/' },
 
     // Enllaços de pagament de Stripe (Payment Links).
     // Mentre hi posi PENDENT, els botons diran que encara no està obert.
     stripe: {
-        recollida: 'PENDENT',    // p. ex. https://buy.stripe.com/xxxxxxxx
-        espanya:   'PENDENT',
-        europa:    'PENDENT'
-    },
-
-    // Fotos de la galeria (carpeta images/calendaris/)
-    fotos: [
-        { img: '05-maig.jpg',     alt: 'Maig - Paul Klee' },
-        { img: '06-juny.jpg',     alt: 'Juny - Miró' },
-        { img: '07-juliol.jpg',   alt: 'Juliol - Keith Haring' },
-        { img: '08-agost.jpg',    alt: 'Agost - Andy Warhol' },
-        { img: '09-setembre.jpg', alt: 'Setembre - Dalí' },
-        { img: '10-octubre.jpg',  alt: 'Octubre - Mondrian' },
-        { img: '11-novembre.jpg', alt: 'Novembre - Van Gogh' },
-        { img: '12-desembre.jpg', alt: 'Desembre - Matisse' }
-    ]
+        recollida: 'https://buy.stripe.com/9B67sL6051iI3fAc7I9ws00',    // p. ex. https://buy.stripe.com/xxxxxxxx
+        espanya:   'https://buy.stripe.com/cNidR988d5yY9DY6No9ws01',
+        europa:    'https://buy.stripe.com/00w5kDgEJ2mM6rM2x89ws02'
+    }
 };
 
 // =====================================================
@@ -60,34 +48,9 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             algunTancat = true;
             btn.classList.add('cal-btn-disabled');
-            btn.textContent = 'AVIAT!';
+            if (!btn.querySelector('img')) btn.textContent = 'AVIAT!';
             btn.addEventListener('click', e => e.preventDefault());
         }
     });
-    if (algunTancat) document.getElementById('calClosed').hidden = false;
 
-    // Galeria
-    const gallery = document.getElementById('calGallery');
-    const modal = document.getElementById('calModal');
-    const modalImg = document.getElementById('calModalImg');
-    CALENDARI.fotos.forEach(f => {
-        const btn = document.createElement('button');
-        btn.className = 'cal-gallery-item';
-        btn.setAttribute('aria-label', f.alt);
-        const img = document.createElement('img');
-        img.src = 'images/calendaris/' + f.img;
-        img.alt = f.alt;
-        img.loading = 'lazy';
-        btn.appendChild(img);
-        btn.addEventListener('click', () => {
-            modalImg.src = img.src;
-            modalImg.alt = f.alt;
-            modal.hidden = false;
-        });
-        gallery.appendChild(btn);
-    });
-    const close = () => { modal.hidden = true; };
-    document.getElementById('calModalClose').addEventListener('click', close);
-    modal.addEventListener('click', e => { if (e.target === modal) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 });

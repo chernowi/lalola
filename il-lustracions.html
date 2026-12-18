@@ -7,10 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261218c">
     <link rel="icon" href="lalola_blanco.png" type="image/png">
 </head>
-<body style="display: block; text-align: center; overflow-y: auto;">
+<body data-menu-negre data-menu-quiet style="display: block; text-align: center; overflow-y: auto;">
     <div id="side-menu" class="side-menu">
         <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Tancar"></button>
         <nav>
@@ -18,10 +18,15 @@
             <a href="tatus.html">Tatus</a>
             <a href="libretas.html">Llibretes</a>
             <a href="samarretes.html">Samarretes</a>
-            <a href="il-lustracions.html">Il·lustracions</a>
+            <a href="il-lustracions.html">Il<span class="punt-volat">·</span>lustracions</a>
             <a href="cartells.html">Cartells</a>
             <a href="calendaris.html">Calendaris</a>
         </nav>
+    </div>
+
+    <div class="xarxes">
+        <a href="https://www.instagram.com/holasoclalola_/" target="_blank" rel="noopener" aria-label="Instagram de la Lola (@holasoclalola_)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5.5C8 6 5.5 9 5 15l.5 18c.5 7 3.5 9.5 9.5 10l18.5-.5c6.5-.5 9-3.5 9.5-9.5l-.5-18.5C42 8 39 5.5 33 5Z"/><path d="M24 15.5c6-.5 9 3.5 8.5 9-.5 5.5-4 8.5-9 8-5.5-.5-8-4-7.5-9 .5-5 3.5-7.7 8-8Z"/><circle class="ple" cx="35" cy="12.5" r="2.3"/></svg></a>
+        <a href="mailto:lola.carandell@gmail.com" aria-label="Escriu un correu a la Lola"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5.5 11c9.5-1 24.5-.5 37.5-1l-.5 27.5c-12.5 1-26.5.5-37.5 1Z"/><path d="M6 12c7 6.5 12.5 11.5 18 15 6-4 12-9 18-15.5"/></svg></a>
     </div>
 
     <div class="menu-icon" id="menu-icon">
@@ -43,7 +48,7 @@
         <p class="conte-escolta"><a href="#conteCanco">▶ Escolta la cançó</a></p>
 
         <div class="conte-llibre">
-            <img id="conteImatge" src="images/conte/tanca-els-ulls/01.jpg" alt="">
+            <img id="conteImatge" src="images/conte/tanca-els-ulls/01.jpg?v=3" alt="">
             <button class="conte-zona conte-zona-ant" aria-label="Pàgina anterior"></button>
             <button class="conte-zona conte-zona-seg" aria-label="Pàgina següent"></button>
         </div>
@@ -56,18 +61,18 @@
         <button class="conte-gran" id="conteGran">Veure la pàgina en gran</button>
 
         <div class="conte-miniatures" id="conteMiniatures">
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/01.jpg" aria-label="Pàgina 1"><img src="images/conte/tanca-els-ulls/mini/01.jpg" alt="Portada: «Tanca els ulls i somia»" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/02.jpg" aria-label="Pàgina 2"><img src="images/conte/tanca-els-ulls/mini/02.jpg" alt="Crèdits" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/03.jpg" aria-label="Pàgina 3"><img src="images/conte/tanca-els-ulls/mini/03.jpg" alt="Dedicatòria: pel Kai" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/04.jpg" aria-label="Pàgina 4"><img src="images/conte/tanca-els-ulls/mini/04.jpg" alt="Il·lustració" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/05.jpg" aria-label="Pàgina 5"><img src="images/conte/tanca-els-ulls/mini/05.jpg" alt="«Aixeca't i camina, i mira al teu davant, de nit, tanca els ulls i somia el món que t'està esperant.»" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/06.jpg" aria-label="Pàgina 6"><img src="images/conte/tanca-els-ulls/mini/06.jpg" alt="«Enfila't dalt d'un arbre, esguarda el teu voltant, de nit, tanca els ulls i somia un món d'oportunitats.»" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/07.jpg" aria-label="Pàgina 7"><img src="images/conte/tanca-els-ulls/mini/07.jpg" alt="Il·lustració" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/08.jpg" aria-label="Pàgina 8"><img src="images/conte/tanca-els-ulls/mini/08.jpg" alt="Il·lustració" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/09.jpg" aria-label="Pàgina 9"><img src="images/conte/tanca-els-ulls/mini/09.jpg" alt="«De dalt d'una muntanya albira el cel tan gran, de nit, tanca els ulls i somia el món que has imaginat.»" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/10.jpg" aria-label="Pàgina 10"><img src="images/conte/tanca-els-ulls/mini/10.jpg" alt="Escolta la cançó" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/11.jpg" aria-label="Pàgina 11"><img src="images/conte/tanca-els-ulls/mini/11.jpg" alt="Il·lustració" loading="lazy"></button>
-            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/12.jpg" aria-label="Pàgina 12"><img src="images/conte/tanca-els-ulls/mini/12.jpg" alt="25 d'abril del 2026" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/01.jpg?v=3" aria-label="Pàgina 1"><img src="images/conte/tanca-els-ulls/mini/01.jpg?v=3" alt="Portada: «Tanca els ulls i somia»" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/02.jpg?v=3" aria-label="Pàgina 2"><img src="images/conte/tanca-els-ulls/mini/02.jpg?v=3" alt="Crèdits" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/03.jpg?v=3" aria-label="Pàgina 3"><img src="images/conte/tanca-els-ulls/mini/03.jpg?v=3" alt="Dedicatòria: pel Kai" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/04.jpg?v=3" aria-label="Pàgina 4"><img src="images/conte/tanca-els-ulls/mini/04.jpg?v=3" alt="Il·lustració" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/05.jpg?v=3" aria-label="Pàgina 5"><img src="images/conte/tanca-els-ulls/mini/05.jpg?v=3" alt="«Aixeca't i camina, i mira al teu davant, de nit, tanca els ulls i somia el món que t'està esperant.»" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/06.jpg?v=3" aria-label="Pàgina 6"><img src="images/conte/tanca-els-ulls/mini/06.jpg?v=3" alt="Il·lustració" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/07.jpg?v=3" aria-label="Pàgina 7"><img src="images/conte/tanca-els-ulls/mini/07.jpg?v=3" alt="«Enfila't dalt d'un arbre, esguarda el teu voltant, de nit, tanca els ulls i somia un món d'oportunitats.»" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/08.jpg?v=3" aria-label="Pàgina 8"><img src="images/conte/tanca-els-ulls/mini/08.jpg?v=3" alt="Il·lustració" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/09.jpg?v=3" aria-label="Pàgina 9"><img src="images/conte/tanca-els-ulls/mini/09.jpg?v=3" alt="«De dalt d'una muntanya albira el cel tan gran, de nit, tanca els ulls i somia el món que has imaginat.»" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/10.jpg?v=3" aria-label="Pàgina 10"><img src="images/conte/tanca-els-ulls/mini/10.jpg?v=3" alt="Escolta la cançó" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/11.jpg?v=3" aria-label="Pàgina 11"><img src="images/conte/tanca-els-ulls/mini/11.jpg?v=3" alt="Il·lustració" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/12.jpg?v=3" aria-label="Pàgina 12"><img src="images/conte/tanca-els-ulls/mini/12.jpg?v=3" alt="25 d'abril del 2026" loading="lazy"></button>
         </div>
 
         <section class="conte-canco" id="conteCanco">
@@ -78,7 +83,7 @@
         </section>
     </main>
 
-    <script src="script.js?v=20261210e"></script>
+    <script src="script.js?v=20261218"></script>
     <footer>
         <p>&copy; 2026 Lola Carandell (lalola). Tots els drets reservats. <a href="copyright.html">Avís de copyright</a></p>
     </footer>

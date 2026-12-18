@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>lalola</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261218c">
     <link rel="icon" href="lalola_blanco.png" type="image/png">
 
     <!-- === Open Graph meta tags for WhatsApp and other social media === -->
@@ -26,7 +26,7 @@
             <a href="tatus.html">Tatus</a>
             <a href="libretas.html">Llibretes</a>
             <a href="samarretes.html">Samarretes</a>
-            <a href="il-lustracions.html">Il·lustracions</a>
+            <a href="il-lustracions.html">Il<span class="punt-volat">·</span>lustracions</a>
             <a href="cartells.html">Cartells</a>
             <a href="calendaris.html">Calendaris</a>
         </nav>
@@ -41,11 +41,17 @@
 
         <!-- (Eliminado menú lateral duplicado) -->
 
-    <div id="mainContent" class="main-content-index" style="display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;">
-        <video id="mainLogoVideo" class="video-vermell" src="images/home/gat animat.MP4" autoplay loop muted playsinline style="width:90vw;height:90vh;object-fit:contain;background:var(--vermell);display:block;"></video>
+    <div id="mainContent" class="main-content-index portada">
+        <video id="mainLogoVideo" class="video-vermell portada-gat" src="images/home/gat animat.MP4" autoplay loop muted playsinline></video>
+        <a href="calendaris.html" class="portada-banner" aria-label="Calendari il·lustrat 2027, Psicodèlia: encarrega'l">
+            <picture>
+                <source srcset="images/home/banner-calendari-2027.jpg" media="(prefers-reduced-motion: reduce)">
+                <img src="images/home/banner-calendari-2027.webp" alt="Calendari il·lustrat 2027: Psicodèlia i sobretaula">
+            </picture>
+        </a>
     </div>
 
-    <script src="script.js?v=20261210e"></script>
+    <script src="script.js?v=20261218"></script>
     <footer>
         <p>&copy; 2026 Lola Carandell (lalola). Tots els drets reservats. <a href="copyright.html">Avís de copyright</a></p>
     </footer>

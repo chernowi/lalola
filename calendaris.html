@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendari 2027 - Lalola</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="calendaris.css?v=20261210">
+    <link rel="stylesheet" href="style.css?v=20261218c">
+    <link rel="stylesheet" href="calendaris.css?v=20261218n">
     <link rel="icon" href="lalola_blanco.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +14,12 @@
     <!-- === Open Graph (WhatsApp, Instagram...) === -->
     <meta property="og:title" content="Calendari 2027 de Lola Carandell">
     <meta property="og:description" content="12 mesos, 12 il·lustracions. 17 €. Encarrega'l aquí!">
-    <meta property="og:image" content="https://lola.cat/images/calendaris/06-juny.jpg">
+    <meta property="og:image" content="https://lola.cat/images/calendaris/2027/info.jpg">
     <meta property="og:url" content="https://lola.cat/calendaris">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lalola's Page">
 </head>
-<body class="cal-page">
+<body class="cal-page" data-menu-negre>
     <div id="side-menu" class="side-menu">
         <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Tancar"></button>
         <nav>
@@ -27,10 +27,16 @@
             <a href="tatus.html">Tatus</a>
             <a href="libretas.html">Llibretes</a>
             <a href="samarretes.html">Samarretes</a>
-            <a href="il-lustracions.html">Il·lustracions</a>
+            <a href="il-lustracions.html">Il<span class="punt-volat">·</span>lustracions</a>
             <a href="cartells.html">Cartells</a>
             <a href="calendaris.html">Calendaris</a>
         </nav>
+    </div>
+
+    <div class="xarxes">
+        <a href="https://www.instagram.com/holasoclalola_/" target="_blank" rel="noopener" aria-label="Instagram de la Lola (@holasoclalola_)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5.5C8 6 5.5 9 5 15l.5 18c.5 7 3.5 9.5 9.5 10l18.5-.5c6.5-.5 9-3.5 9.5-9.5l-.5-18.5C42 8 39 5.5 33 5Z"/><path d="M24 15.5c6-.5 9 3.5 8.5 9-.5 5.5-4 8.5-9 8-5.5-.5-8-4-7.5-9 .5-5 3.5-7.7 8-8Z"/><circle class="ple" cx="35" cy="12.5" r="2.3"/></svg></a>
+        <a href="mailto:lola.carandell@gmail.com" aria-label="Escriu un correu a la Lola"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5.5 11c9.5-1 24.5-.5 37.5-1l-.5 27.5c-12.5 1-26.5.5-37.5 1Z"/><path d="M6 12c7 6.5 12.5 11.5 18 15 6-4 12-9 18-15.5"/></svg></a>
+        <a href="comandes.html" aria-label="Zona privada (comandes)" rel="nofollow"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 21.5c-.5-7 2.5-13 9-13.5 6.5 0 9.5 5.5 9 13"/><path d="M8.5 21c10-1 21.5-.5 31.5-.5l-.5 21c-10 1-21 .5-31 .5Z"/><path d="M24 28.5v6"/><circle class="ple" cx="24" cy="28.5" r="2.6"/></svg></a>
     </div>
 
     <div class="menu-icon" id="menu-icon">
@@ -44,100 +50,66 @@
 
         <!-- ============ PORTADA ============ -->
         <section class="cal-hero">
-            <p class="cal-kicker">ja és aquí el</p>
-            <h1 class="cal-title">CALENDARI<br><span>2027</span></h1>
-            <p class="cal-sub">12 mesos · 12 il·lustracions originals de Lola Carandell</p>
-            <div class="cal-hero-img">
-                <img src="images/calendaris/06-juny.jpg" alt="Calendari de Lola Carandell, mes de juny">
-                <div class="cal-price-badge"><span class="js-preu">17</span> €</div>
-            </div>
-            <a href="#encarrega" class="cal-btn cal-btn-big">ENCARREGA'L!</a>
+            <h1 class="cal-titol-img"><img src="images/calendaris/2027/titol.jpg" alt="Calendari il·lustrat 2027: Psicodèlia i sobretaula"></h1>
+            <img class="cal-info-img" src="images/calendaris/2027/info-text.jpg?v=2" alt="12 mesos, 12 il·lustracions originals. Inclou calendari lunar, estacions, canvi d'hora i horòscop. Recollida a Barcelona en mà i enviaments.">
+            <img class="cal-info-dibuix" src="images/calendaris/2027/info-dibuix.jpg?v=2" alt="Mida A3. 17 €, enviament a part.">
+            <a href="#encarrega" class="cal-encarrega" aria-label="Encarrega'l!">
+                <img class="cal-encarrega-1" src="images/calendaris/2027/encarregal-1.jpg" alt="">
+                <img class="cal-encarrega-2" src="images/calendaris/2027/encarregal-2.jpg" alt="">
+            </a>
         </section>
 
-        <!-- ============ GALERIA ============ -->
+        <!-- ============ MESOS 2027 ============ -->
         <section class="cal-section">
             <h2 class="cal-h2">UNA ULLADA A DINS</h2>
-            <div class="cal-gallery" id="calGallery"></div>
-        </section>
-
-        <!-- ============ DETALLS ============ -->
-        <section class="cal-section">
-            <div class="cal-card cal-details">
-                <h2 class="cal-h2 cal-h2-dark">EL CALENDARI</h2>
-                <ul>
-                    <li>12 il·lustracions originals, una per mes</li>
-                    <li>Espiral amb penjador, a punt per penjar a la paret</li>
-                    <li>Mesos i dies en català, amb les fases de la lluna</li>
-                    <li>Mida: <span class="js-mida"></span></li>
-                    <li>Preu: <strong><span class="js-preu">17</span> €</strong> el calendari</li>
-                </ul>
+            <div class="cal-mesos" data-visor>
+                <button class="cal-mes" data-full="images/calendaris/2027/01-gener.jpg"><img src="images/calendaris/2027/mini/01-gener.jpg" alt="Calendari 2027: il·lustració de gener" loading="lazy"></button>
+                <button class="cal-mes" data-full="images/calendaris/2027/02-febrer.jpg"><img src="images/calendaris/2027/mini/02-febrer.jpg" alt="Calendari 2027: il·lustració de febrer" loading="lazy"></button>
+                <button class="cal-mes" data-full="images/calendaris/2027/03-marc.jpg"><img src="images/calendaris/2027/mini/03-marc.jpg" alt="Calendari 2027: il·lustració de març" loading="lazy"></button>
+                <button class="cal-mes" data-full="images/calendaris/2027/05-maig.jpg"><img src="images/calendaris/2027/mini/05-maig.jpg" alt="Calendari 2027: il·lustració de maig" loading="lazy"></button>
+                <button class="cal-mes" data-full="images/calendaris/2027/06-juny.jpg"><img src="images/calendaris/2027/mini/06-juny.jpg" alt="Calendari 2027: il·lustració de juny" loading="lazy"></button>
+                <button class="cal-mes" data-full="images/calendaris/2027/08-agost.jpg"><img src="images/calendaris/2027/mini/08-agost.jpg" alt="Calendari 2027: il·lustració de agost" loading="lazy"></button>
+                <button class="cal-mes" data-full="images/calendaris/2027/09-setembre.jpg"><img src="images/calendaris/2027/mini/09-setembre.jpg" alt="Calendari 2027: il·lustració de setembre" loading="lazy"></button>
+                <button class="cal-mes" data-full="images/calendaris/2027/10-octubre.jpg"><img src="images/calendaris/2027/mini/10-octubre.jpg" alt="Calendari 2027: il·lustració de octubre" loading="lazy"></button>
+                <button class="cal-mes" data-full="images/calendaris/2027/12-desembre.jpg"><img src="images/calendaris/2027/mini/12-desembre.jpg" alt="Calendari 2027: il·lustració de desembre" loading="lazy"></button>
             </div>
         </section>
 
         <!-- ============ ENCARREGA ============ -->
         <section class="cal-section" id="encarrega">
-            <h2 class="cal-h2">ENCARREGA'L</h2>
-            <p class="cal-lead">Tria com el vols rebre. A la pantalla següent podràs triar quants en vols (fins a <span class="js-maxim">10</span>) i pagar amb targeta.</p>
-            <p class="cal-closed" id="calClosed" hidden>Les comandes encara no estan obertes. Torna-hi aviat!</p>
+            <h2 class="cal-encarrega cal-encarrega-titol" aria-label="Encarrega'l">
+                <img class="cal-encarrega-1" src="images/calendaris/2027/encarregal-1.jpg" alt="">
+                <img class="cal-encarrega-2" src="images/calendaris/2027/encarregal-2.jpg" alt="">
+            </h2>
+            <p class="cal-lead">Tria com el vols rebre. A la pantalla de pagament podràs triar quants calendaris vols.<br>
+                Si tries passar-lo a buscar, després de la compra et donarem els detalls dels punts de recollida.<br>
+                Si tries enviament, a la plataforma d'enviament hauràs d'indicar les dades de l'adreça.</p>
 
-            <div class="cal-options">
-                <div class="cal-card cal-option">
-                    <h3>RECOLLIDA</h3>
-                    <p class="cal-option-price"><span class="js-preu">17</span> €<small> / calendari</small></p>
-                    <p>El passes a buscar a <strong class="js-recollida"></strong>. Triaràs el lloc a la pantalla de pagament.</p>
-                    <p class="cal-muted">Sense cap cost extra. La Lola t'escriurà quan estigui a punt.</p>
-                    <a href="#" class="cal-btn js-pay" data-link="recollida">VULL RECOLLIR-LO</a>
+            <div class="cal-opcions">
+                <div class="cal-opcio">
+                    <a href="#" class="cal-opcio-img js-pay" data-link="recollida"><img src="images/calendaris/2027/opcio-recollida.jpg" alt="Recollida en mà a Barcelona o Sant Pere de Ribes: 17 € per unitat"></a>
                 </div>
-                <div class="cal-card cal-option">
-                    <h3>ENVIAMENT A ESPANYA</h3>
-                    <p class="cal-option-price"><span class="js-preu">17</span> €<small> / calendari + <span class="js-env-espanya">4</span> € d'enviament</small></p>
-                    <p>T'arriba a casa per correu. L'enviament es paga <strong>un sol cop</strong>, en compris un o més.</p>
-                    <p class="cal-muted">Et demanarem l'adreça a la pantalla de pagament.</p>
-                    <a href="#" class="cal-btn js-pay" data-link="espanya">ENVIA'L A ESPANYA</a>
+                <div class="cal-opcio">
+                    <a href="#" class="cal-opcio-img js-pay" data-link="espanya"><img src="images/calendaris/2027/opcio-espanya.jpg" alt="Enviament nacional per correu postal: 17 € + 4 €"></a>
                 </div>
-                <div class="cal-card cal-option">
-                    <h3>ENVIAMENT A EUROPA</h3>
-                    <p class="cal-option-price"><span class="js-preu">17</span> €<small> / calendari + <span class="js-env-europa">8</span> € d'enviament</small></p>
-                    <p>Per correu a qualsevol país d'Europa. L'enviament es paga <strong>un sol cop</strong>.</p>
-                    <p class="cal-muted">Fora d'Europa, de moment no fem enviaments.</p>
-                    <a href="#" class="cal-btn js-pay" data-link="europa">ENVIA'L A EUROPA</a>
+                <div class="cal-opcio">
+                    <a href="#" class="cal-opcio-img js-pay" data-link="europa"><img src="images/calendaris/2027/opcio-europa.jpg" alt="Enviament internacional per correu postal: 17 € + 8 €"></a>
                 </div>
             </div>
 
-            <ol class="cal-steps">
-                <li><strong>Tria</strong> recollida o enviament</li>
-                <li><strong>Paga</strong> amb targeta, Apple Pay o Google Pay</li>
-                <li><strong>Rebràs un correu</strong> amb el rebut i la Lola et dirà quan està a punt</li>
-            </ol>
-            <p class="cal-secure">Pagament segur amb <strong>Stripe</strong>. Les dades de la targeta no passen per aquesta web.</p>
         </section>
 
-        <!-- ============ PREGUNTES ============ -->
+        <!-- ============ CONSULTES ============ -->
         <section class="cal-section">
-            <h2 class="cal-h2">PREGUNTES</h2>
-            <div class="cal-faq">
-                <details>
-                    <summary>Quan el tindré?</summary>
-                    <p class="js-quan"></p>
-                </details>
-                <details>
-                    <summary>Puc demanar-ne més d'un?</summary>
-                    <p>Sí! A la pantalla de pagament pots canviar la quantitat. Són un bon regal de Nadal ;)</p>
-                </details>
-                <details>
-                    <summary>Puc pagar en efectiu o amb Bizum?</summary>
-                    <p>Per la web només amb targeta. Si prefereixes una altra manera, escriu-li a la Lola: <a class="js-contacte" href="#"></a></p>
-                </details>
-                <details>
-                    <summary>Tinc un problema amb la comanda</summary>
-                    <p>Escriu-li a la Lola: <a class="js-contacte" href="#"></a></p>
-                </details>
+            <div class="cal-consulta">
+                <p>Per a qualsevol consulta, escriu a:<br>
+                <a href="mailto:lola.carandell@gmail.com">lola.carandell@gmail.com</a><br>
+                o al <a href="tel:+34622922051">+34 622 922 051</a></p>
             </div>
         </section>
-        <!-- ============ ANYS ANTERIORS ============ -->
+
         <section class="cal-section" id="anteriors">
             <h2 class="cal-h2">ANYS ANTERIORS</h2>
-            <p class="cal-lead">Els calendaris que la Lola ha fet els altres anys. Clica per veure'ls en gran.</p>
             <div class="cal-any">
                 <h3 class="cal-any-titol">2026 <span>· Gates muses</span></h3>
                 <div class="cal-gallery cal-gallery-anys" data-visor>
@@ -177,7 +149,7 @@
                 </div>
             </div>
             <div class="cal-any">
-                <h3 class="cal-any-titol">2024</h3>
+                <h3 class="cal-any-titol">2024 <span>· Dissecció d'animals</span></h3>
                 <div class="cal-gallery cal-gallery-anys" data-visor>
                     <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/00.jpg"><img src="images/calendaris/anteriors/2024/mini/00.jpg" alt="Calendari 2024: portada" loading="lazy"></button>
                     <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/01.jpg"><img src="images/calendaris/anteriors/2024/mini/01.jpg" alt="Calendari 2024: gener" loading="lazy"></button>
@@ -192,19 +164,16 @@
                     <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/10.jpg"><img src="images/calendaris/anteriors/2024/mini/10.jpg" alt="Calendari 2024: octubre" loading="lazy"></button>
                     <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/11.jpg"><img src="images/calendaris/anteriors/2024/mini/11.jpg" alt="Calendari 2024: novembre" loading="lazy"></button>
                     <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/12.jpg"><img src="images/calendaris/anteriors/2024/mini/12.jpg" alt="Calendari 2024: desembre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/13.jpg"><img src="images/calendaris/anteriors/2024/mini/13.jpg" alt="Calendari 2024: contraportada" loading="lazy"></button>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Lightbox -->
-    <div id="calModal" class="cal-modal" hidden>
-        <button class="cal-modal-close" id="calModalClose" aria-label="Tancar"><img src="images/icons/close_icon_red.png" alt=""></button>
-        <img id="calModalImg" src="" alt="">
-    </div>
 
-    <script src="script.js?v=20261210e"></script>
-    <script src="calendaris.js?v=20261210"></script>
+    <script src="script.js?v=20261218"></script>
+    <script src="calendaris.js?v=20261218e"></script>
     <footer>
         <p>&copy; 2026 Lola Carandell (lalola). Tots els drets reservats. <a href="copyright.html">Avís de copyright</a></p>
     </footer>
