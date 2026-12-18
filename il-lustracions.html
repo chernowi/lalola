@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il·lustracions - Lalola</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="lalola_blanco.png" type="image/png">
+</head>
+<body style="display: block; text-align: center; overflow-y: auto;">
+    <div id="side-menu" class="side-menu">
+        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Tancar"></button>
+        <nav>
+            <a href="index.html">Inici</a>
+            <a href="tatus.html">Tatus</a>
+            <a href="libretas.html">Llibretes</a>
+            <a href="samarretes.html">Samarretes</a>
+            <a href="il-lustracions.html">Il·lustracions</a>
+            <a href="cartells.html">Cartells</a>
+            <a href="calendaris.html">Calendaris</a>
+        </nav>
+    </div>
+
+    <div class="menu-icon" id="menu-icon">
+        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menú" draggable="false">
+        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menú" draggable="false">
+        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menú" draggable="false">
+        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menú" draggable="false">
+    </div>
+
+    <div class="tatus-title-video titol-animat">
+        <picture>
+            <source srcset="images/titols/il-lustracions-estatic.png" media="(prefers-reduced-motion: reduce)">
+            <img src="images/titols/il-lustracions.webp" alt="Il·lustracions" style="max-width:1231px">
+        </picture>
+    </div>
+    <main class="conte" id="conte">
+        <h2 class="conte-titol">Tanca els ulls i somia</h2>
+        <p class="conte-credits">Un conte il·lustrat per <strong>Lola Carandell</strong> · lletra i música de <strong>Juli Carandell</strong> · veu de <strong>Lali Martínez</strong></p>
+        <p class="conte-escolta"><a href="#conteCanco">▶ Escolta la cançó</a></p>
+
+        <div class="conte-llibre">
+            <img id="conteImatge" src="images/conte/tanca-els-ulls/01.jpg" alt="">
+            <button class="conte-zona conte-zona-ant" aria-label="Pàgina anterior"></button>
+            <button class="conte-zona conte-zona-seg" aria-label="Pàgina següent"></button>
+        </div>
+
+        <div class="conte-controls">
+            <button class="conte-fletxa" id="conteAnt" aria-label="Pàgina anterior"><img src="images/icons/left_arrow.png" alt=""></button>
+            <span class="conte-pagina" id="contePagina">1 / 12</span>
+            <button class="conte-fletxa" id="conteSeg" aria-label="Pàgina següent"><img src="images/icons/right_arrow.png" alt=""></button>
+        </div>
+        <button class="conte-gran" id="conteGran">Veure la pàgina en gran</button>
+
+        <div class="conte-miniatures" id="conteMiniatures">
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/01.jpg" aria-label="Pàgina 1"><img src="images/conte/tanca-els-ulls/mini/01.jpg" alt="Portada: «Tanca els ulls i somia»" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/02.jpg" aria-label="Pàgina 2"><img src="images/conte/tanca-els-ulls/mini/02.jpg" alt="Crèdits" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/03.jpg" aria-label="Pàgina 3"><img src="images/conte/tanca-els-ulls/mini/03.jpg" alt="Dedicatòria: pel Kai" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/04.jpg" aria-label="Pàgina 4"><img src="images/conte/tanca-els-ulls/mini/04.jpg" alt="Il·lustració" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/05.jpg" aria-label="Pàgina 5"><img src="images/conte/tanca-els-ulls/mini/05.jpg" alt="«Aixeca't i camina, i mira al teu davant, de nit, tanca els ulls i somia el món que t'està esperant.»" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/06.jpg" aria-label="Pàgina 6"><img src="images/conte/tanca-els-ulls/mini/06.jpg" alt="«Enfila't dalt d'un arbre, esguarda el teu voltant, de nit, tanca els ulls i somia un món d'oportunitats.»" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/07.jpg" aria-label="Pàgina 7"><img src="images/conte/tanca-els-ulls/mini/07.jpg" alt="Il·lustració" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/08.jpg" aria-label="Pàgina 8"><img src="images/conte/tanca-els-ulls/mini/08.jpg" alt="Il·lustració" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/09.jpg" aria-label="Pàgina 9"><img src="images/conte/tanca-els-ulls/mini/09.jpg" alt="«De dalt d'una muntanya albira el cel tan gran, de nit, tanca els ulls i somia el món que has imaginat.»" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/10.jpg" aria-label="Pàgina 10"><img src="images/conte/tanca-els-ulls/mini/10.jpg" alt="Escolta la cançó" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/11.jpg" aria-label="Pàgina 11"><img src="images/conte/tanca-els-ulls/mini/11.jpg" alt="Il·lustració" loading="lazy"></button>
+            <button class="conte-mini" data-full="images/conte/tanca-els-ulls/12.jpg" aria-label="Pàgina 12"><img src="images/conte/tanca-els-ulls/mini/12.jpg" alt="25 d'abril del 2026" loading="lazy"></button>
+        </div>
+
+        <section class="conte-canco" id="conteCanco">
+            <h3>Escolta la cançó</h3>
+            <div class="conte-video">
+                <video src="images/conte/tanca-els-ulls/canco.mp4" poster="images/conte/tanca-els-ulls/canco-poster.jpg" controls playsinline preload="none"></video>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js?v=20261210e"></script>
+    <footer>
+        <p>&copy; 2026 Lola Carandell (lalola). Tots els drets reservats. <a href="copyright.html">Avís de copyright</a></p>
+    </footer>
+</body>
+</html>

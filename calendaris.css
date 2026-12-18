@@ -1,6 +1,6 @@
 /* ===== Pàgina de calendaris ===== */
 .cal-page {
-    background: #ff3434;
+    background: var(--vermell);
     color: #111;
     font-family: Arial, Helvetica, sans-serif;
     overflow-y: auto;
@@ -130,6 +130,27 @@
 .cal-gallery-item:nth-child(even):hover { transform: rotate(1.5deg) scale(1.02); }
 .cal-gallery-item img { display: block; width: 100%; height: auto; }
 
+/* --- Anys anteriors --- */
+.cal-any { margin-top: 48px; }
+.cal-any-titol {
+    font-family: 'Anton', Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    color: #111;
+    margin: 0 0 16px;
+}
+.cal-any-titol span { color: #fff; }
+.cal-gallery.cal-gallery-anys {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+.cal-gallery-anys .cal-gallery-item { padding: 4px; }
+.cal-gallery-anys .cal-gallery-item img {
+    aspect-ratio: 1 / 1.414;   /* totes iguals, encara que la foto sigui apaïsada */
+    object-fit: contain;
+    background: #fff;
+}
+
 /* --- Targetes --- */
 .cal-card {
     background: #fff;
@@ -150,7 +171,7 @@
     font-weight: 400;
     font-size: 1.8rem;
     margin: 0 0 4px;
-    color: #ff3434;
+    color: var(--vermell);
 }
 .cal-option-price {
     font-family: 'Anton', Arial, sans-serif;
@@ -222,7 +243,7 @@
     font-size: 1.1rem;
 }
 .cal-faq p { margin: 10px 0 0; line-height: 1.5; }
-.cal-faq a { color: #ff3434; font-weight: bold; }
+.cal-faq a { color: var(--vermell); font-weight: bold; }
 
 /* --- Lightbox --- */
 .cal-modal {
@@ -261,6 +282,7 @@
     .cal-hero-img { box-shadow: 5px 6px 0 #111; }
     .cal-section { margin-top: 60px; }
     .cal-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .cal-gallery.cal-gallery-anys { grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .cal-modal-close img { width: 44px; }
 }
 @media (max-width: 480px) {

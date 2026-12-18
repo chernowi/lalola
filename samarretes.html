@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,40 +7,58 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="lalola_blanco.png" type="image/png">
 </head>
-<body style="background-color: #ff3434; display: block; text-align: center; overflow-y: auto;">
+<body style="display: block; text-align: center; overflow-y: auto;">
     <div id="side-menu" class="side-menu">
-        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Close"></button>
+        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Tancar"></button>
         <nav>
-            <a href="index.html">Home</a>
+            <a href="index.html">Inici</a>
             <a href="tatus.html">Tatus</a>
-            <a href="libretas.html">Libretas</a>
+            <a href="libretas.html">Llibretes</a>
             <a href="samarretes.html">Samarretes</a>
+            <a href="il-lustracions.html">Il·lustracions</a>
+            <a href="cartells.html">Cartells</a>
             <a href="calendaris.html">Calendaris</a>
         </nav>
     </div>
 
     <div class="menu-icon" id="menu-icon">
-        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menu" draggable="false">
-        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menu" draggable="false">
-        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menu" draggable="false">
-        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menu" draggable="false">
+        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menú" draggable="false">
+        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menú" draggable="false">
+        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menú" draggable="false">
+        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menú" draggable="false">
     </div>
 
-    <h1>Samarretes</h1>
-    <div class="gallery">
-        <img src="images/samarretes/ruptura.JPG" alt="Samarreta 1">
+    <div class="tatus-title-video titol-animat">
+        <picture>
+            <source srcset="images/titols/samarretes-estatic.png" media="(prefers-reduced-motion: reduce)">
+            <img src="images/titols/samarretes.webp?v=2" alt="Samarretes" style="max-width:1020px">
+        </picture>
     </div>
-    
-    <!-- Modal for image lightbox -->
-    <div id="imageModal" class="modal">
-        <span class="modal-close"><img src="images/icons/close_icon.png" alt="Close"></span>
-        <img class="modal-content" id="modalImage" src="" alt="">
+    <div class="grid-fotos" data-visor>
+        <img src="images/samarretes/mini/circ-rural-1.jpg" data-full="images/samarretes/circ-rural-1.jpg" alt="Samarreta Circ Rural" loading="lazy">
+        <div class="grid-foto grid-video" data-video="images/samarretes/circ-rural-video.mp4" aria-label="Samarretes Circ Rural 2026">
+            <video src="images/samarretes/circ-rural-video.mp4" poster="images/samarretes/mini/circ-rural-video.jpg" muted loop playsinline preload="none"></video>
+        </div>
+        <img src="images/samarretes/mini/circ-rural-2.jpg" data-full="images/samarretes/circ-rural-2.jpg" alt="Samarreta Circ Rural, blau marí" loading="lazy">
+        <img src="images/samarretes/mini/circ-rural-3.jpg" data-full="images/samarretes/circ-rural-3.jpg" alt="Samarreta Circ Rural, vermella" loading="lazy">
+        <img src="images/samarretes/mini/circ-rural-4.jpg" data-full="images/samarretes/circ-rural-4.jpg" alt="Samarreta Circ Rural, negra" loading="lazy">
+        <img src="images/samarretes/mini/circ-rural-5.jpg" data-full="images/samarretes/circ-rural-5.jpg" alt="Samarreta Circ Rural, blanca" loading="lazy">
+        <img src="images/samarretes/mini/degradat-1.jpg" data-full="images/samarretes/degradat-1.jpg" alt="Samarreta blanca amb dibuix en degradat" loading="lazy">
+        <div class="grid-foto grid-video" data-video="images/samarretes/degradat-video.mp4" aria-label="Samarretes amb dibuix en degradat">
+            <video src="images/samarretes/degradat-video.mp4" poster="images/samarretes/mini/degradat-video.jpg" muted loop playsinline preload="none"></video>
+        </div>
+        <img src="images/samarretes/mini/ruptura-1.jpg" data-full="images/samarretes/ruptura-1.jpg" alt="Samarretes Ruptura acabades d'estampar" loading="lazy">
+        <img src="images/samarretes/mini/ruptura-2.jpg" data-full="images/samarretes/ruptura-2.jpg" alt="Samarreta Ruptura" loading="lazy">
+        <img src="images/samarretes/mini/ratoli-1.jpg" data-full="images/samarretes/ratoli-1.jpg" alt="Samarreta Ràpid i salvatge" loading="lazy">
+        <img src="images/samarretes/mini/ratoli-2.jpg" data-full="images/samarretes/ratoli-2.jpg" alt="Samarreta Ràpid i salvatge" loading="lazy">
+        <img src="images/samarretes/mini/cares-1.jpg" data-full="images/samarretes/cares-1.jpg" alt="Samarreta de les cares" loading="lazy">
+        <img src="images/samarretes/mini/cares-2.jpg" data-full="images/samarretes/cares-2.jpg" alt="Samarreta de les cares" loading="lazy">
+        <img src="images/samarretes/mini/linia-1.jpg" data-full="images/samarretes/linia-1.jpg" alt="Samarreta negra amb dibuix de línia" loading="lazy">
     </div>
 
-    <!-- Add more content as needed -->
-    <script src="script.js"></script>
+    <script src="script.js?v=20261210e"></script>
     <footer>
-        <p>&copy; 2025 Lalola. All rights reserved. <a href="copyright.html">Copyright Disclaimer</a></p>
+        <p>&copy; 2026 Lola Carandell (lalola). Tots els drets reservats. <a href="copyright.html">Avís de copyright</a></p>
     </footer>
 </body>
 </html>

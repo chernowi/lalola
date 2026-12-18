@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendari 2027 - Lalola</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="calendaris.css">
+    <link rel="stylesheet" href="calendaris.css?v=20261210">
     <link rel="icon" href="lalola_blanco.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 
     <!-- === Open Graph (WhatsApp, Instagram...) === -->
     <meta property="og:title" content="Calendari 2027 de Lola Carandell">
-    <meta property="og:description" content="12 mesos, 12 il·lustracions. 15 €. Encarrega'l aquí!">
+    <meta property="og:description" content="12 mesos, 12 il·lustracions. 17 €. Encarrega'l aquí!">
     <meta property="og:image" content="https://lola.cat/images/calendaris/06-juny.jpg">
     <meta property="og:url" content="https://lola.cat/calendaris">
     <meta property="og:type" content="website">
@@ -21,21 +21,23 @@
 </head>
 <body class="cal-page">
     <div id="side-menu" class="side-menu">
-        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Close"></button>
+        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Tancar"></button>
         <nav>
-            <a href="index.html">Home</a>
+            <a href="index.html">Inici</a>
             <a href="tatus.html">Tatus</a>
-            <a href="libretas.html">Libretas</a>
+            <a href="libretas.html">Llibretes</a>
             <a href="samarretes.html">Samarretes</a>
+            <a href="il-lustracions.html">Il·lustracions</a>
+            <a href="cartells.html">Cartells</a>
             <a href="calendaris.html">Calendaris</a>
         </nav>
     </div>
 
     <div class="menu-icon" id="menu-icon">
-        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menu" draggable="false">
-        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menu" draggable="false">
-        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menu" draggable="false">
-        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menu" draggable="false">
+        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menú" draggable="false">
+        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menú" draggable="false">
+        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menú" draggable="false">
+        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menú" draggable="false">
     </div>
 
     <main class="cal-main">
@@ -47,7 +49,7 @@
             <p class="cal-sub">12 mesos · 12 il·lustracions originals de Lola Carandell</p>
             <div class="cal-hero-img">
                 <img src="images/calendaris/06-juny.jpg" alt="Calendari de Lola Carandell, mes de juny">
-                <div class="cal-price-badge"><span class="js-preu">15</span> €</div>
+                <div class="cal-price-badge"><span class="js-preu">17</span> €</div>
             </div>
             <a href="#encarrega" class="cal-btn cal-btn-big">ENCARREGA'L!</a>
         </section>
@@ -67,7 +69,7 @@
                     <li>Espiral amb penjador, a punt per penjar a la paret</li>
                     <li>Mesos i dies en català, amb les fases de la lluna</li>
                     <li>Mida: <span class="js-mida"></span></li>
-                    <li>Preu: <strong><span class="js-preu">15</span> €</strong> el calendari</li>
+                    <li>Preu: <strong><span class="js-preu">17</span> €</strong> el calendari</li>
                 </ul>
             </div>
         </section>
@@ -75,23 +77,30 @@
         <!-- ============ ENCARREGA ============ -->
         <section class="cal-section" id="encarrega">
             <h2 class="cal-h2">ENCARREGA'L</h2>
-            <p class="cal-lead">Tria com el vols rebre. A la pantalla següent podràs triar quants en vols i pagar amb targeta.</p>
+            <p class="cal-lead">Tria com el vols rebre. A la pantalla següent podràs triar quants en vols (fins a <span class="js-maxim">10</span>) i pagar amb targeta.</p>
             <p class="cal-closed" id="calClosed" hidden>Les comandes encara no estan obertes. Torna-hi aviat!</p>
 
             <div class="cal-options">
                 <div class="cal-card cal-option">
                     <h3>RECOLLIDA</h3>
-                    <p class="cal-option-price"><span class="js-preu">15</span> €<small> / calendari</small></p>
-                    <p>El passes a buscar a <strong class="js-recollida"></strong>.</p>
-                    <p class="cal-muted">Sense cap cost extra. Lola t'escriurà quan estigui a punt.</p>
+                    <p class="cal-option-price"><span class="js-preu">17</span> €<small> / calendari</small></p>
+                    <p>El passes a buscar a <strong class="js-recollida"></strong>. Triaràs el lloc a la pantalla de pagament.</p>
+                    <p class="cal-muted">Sense cap cost extra. La Lola t'escriurà quan estigui a punt.</p>
                     <a href="#" class="cal-btn js-pay" data-link="recollida">VULL RECOLLIR-LO</a>
                 </div>
                 <div class="cal-card cal-option">
-                    <h3>ENVIAMENT A CASA</h3>
-                    <p class="cal-option-price"><span class="js-preu">15</span> €<small> / calendari + <span class="js-enviament"></span> € d'enviament</small></p>
-                    <p>Te l'entreguem en mà. Només a <strong class="js-zona"></strong>.</p>
+                    <h3>ENVIAMENT A ESPANYA</h3>
+                    <p class="cal-option-price"><span class="js-preu">17</span> €<small> / calendari + <span class="js-env-espanya">4</span> € d'enviament</small></p>
+                    <p>T'arriba a casa per correu. L'enviament es paga <strong>un sol cop</strong>, en compris un o més.</p>
                     <p class="cal-muted">Et demanarem l'adreça a la pantalla de pagament.</p>
-                    <a href="#" class="cal-btn js-pay" data-link="enviament">VULL QUE M'ARRIBI</a>
+                    <a href="#" class="cal-btn js-pay" data-link="espanya">ENVIA'L A ESPANYA</a>
+                </div>
+                <div class="cal-card cal-option">
+                    <h3>ENVIAMENT A EUROPA</h3>
+                    <p class="cal-option-price"><span class="js-preu">17</span> €<small> / calendari + <span class="js-env-europa">8</span> € d'enviament</small></p>
+                    <p>Per correu a qualsevol país d'Europa. L'enviament es paga <strong>un sol cop</strong>.</p>
+                    <p class="cal-muted">Fora d'Europa, de moment no fem enviaments.</p>
+                    <a href="#" class="cal-btn js-pay" data-link="europa">ENVIA'L A EUROPA</a>
                 </div>
             </div>
 
@@ -125,6 +134,67 @@
                 </details>
             </div>
         </section>
+        <!-- ============ ANYS ANTERIORS ============ -->
+        <section class="cal-section" id="anteriors">
+            <h2 class="cal-h2">ANYS ANTERIORS</h2>
+            <p class="cal-lead">Els calendaris que la Lola ha fet els altres anys. Clica per veure'ls en gran.</p>
+            <div class="cal-any">
+                <h3 class="cal-any-titol">2026 <span>· Gates muses</span></h3>
+                <div class="cal-gallery cal-gallery-anys" data-visor>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/00.jpg"><img src="images/calendaris/anteriors/2026/mini/00.jpg" alt="Calendari 2026: portada" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/01.jpg"><img src="images/calendaris/anteriors/2026/mini/01.jpg" alt="Calendari 2026: gener" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/02.jpg"><img src="images/calendaris/anteriors/2026/mini/02.jpg" alt="Calendari 2026: febrer" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/03.jpg"><img src="images/calendaris/anteriors/2026/mini/03.jpg" alt="Calendari 2026: març" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/04.jpg"><img src="images/calendaris/anteriors/2026/mini/04.jpg" alt="Calendari 2026: abril" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/05.jpg"><img src="images/calendaris/anteriors/2026/mini/05.jpg" alt="Calendari 2026: maig" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/06.jpg"><img src="images/calendaris/anteriors/2026/mini/06.jpg" alt="Calendari 2026: juny" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/07.jpg"><img src="images/calendaris/anteriors/2026/mini/07.jpg" alt="Calendari 2026: juliol" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/08.jpg"><img src="images/calendaris/anteriors/2026/mini/08.jpg" alt="Calendari 2026: agost" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/09.jpg"><img src="images/calendaris/anteriors/2026/mini/09.jpg" alt="Calendari 2026: setembre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/10.jpg"><img src="images/calendaris/anteriors/2026/mini/10.jpg" alt="Calendari 2026: octubre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/11.jpg"><img src="images/calendaris/anteriors/2026/mini/11.jpg" alt="Calendari 2026: novembre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/12.jpg"><img src="images/calendaris/anteriors/2026/mini/12.jpg" alt="Calendari 2026: desembre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2026/13.jpg"><img src="images/calendaris/anteriors/2026/mini/13.jpg" alt="Calendari 2026: contraportada" loading="lazy"></button>
+                </div>
+            </div>
+            <div class="cal-any">
+                <h3 class="cal-any-titol">2025 <span>· Mans fent coses</span></h3>
+                <div class="cal-gallery cal-gallery-anys" data-visor>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/00.jpg"><img src="images/calendaris/anteriors/2025/mini/00.jpg" alt="Calendari 2025: portada" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/01.jpg"><img src="images/calendaris/anteriors/2025/mini/01.jpg" alt="Calendari 2025: gener" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/02.jpg"><img src="images/calendaris/anteriors/2025/mini/02.jpg" alt="Calendari 2025: febrer" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/03.jpg"><img src="images/calendaris/anteriors/2025/mini/03.jpg" alt="Calendari 2025: març" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/04.jpg"><img src="images/calendaris/anteriors/2025/mini/04.jpg" alt="Calendari 2025: abril" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/05.jpg"><img src="images/calendaris/anteriors/2025/mini/05.jpg" alt="Calendari 2025: maig" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/06.jpg"><img src="images/calendaris/anteriors/2025/mini/06.jpg" alt="Calendari 2025: juny" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/07.jpg"><img src="images/calendaris/anteriors/2025/mini/07.jpg" alt="Calendari 2025: juliol" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/08.jpg"><img src="images/calendaris/anteriors/2025/mini/08.jpg" alt="Calendari 2025: agost" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/09.jpg"><img src="images/calendaris/anteriors/2025/mini/09.jpg" alt="Calendari 2025: setembre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/10.jpg"><img src="images/calendaris/anteriors/2025/mini/10.jpg" alt="Calendari 2025: octubre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/11.jpg"><img src="images/calendaris/anteriors/2025/mini/11.jpg" alt="Calendari 2025: novembre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/12.jpg"><img src="images/calendaris/anteriors/2025/mini/12.jpg" alt="Calendari 2025: desembre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2025/13.jpg"><img src="images/calendaris/anteriors/2025/mini/13.jpg" alt="Calendari 2025: contraportada" loading="lazy"></button>
+                </div>
+            </div>
+            <div class="cal-any">
+                <h3 class="cal-any-titol">2024</h3>
+                <div class="cal-gallery cal-gallery-anys" data-visor>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/00.jpg"><img src="images/calendaris/anteriors/2024/mini/00.jpg" alt="Calendari 2024: portada" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/01.jpg"><img src="images/calendaris/anteriors/2024/mini/01.jpg" alt="Calendari 2024: gener" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/02.jpg"><img src="images/calendaris/anteriors/2024/mini/02.jpg" alt="Calendari 2024: febrer" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/03.jpg"><img src="images/calendaris/anteriors/2024/mini/03.jpg" alt="Calendari 2024: març" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/04.jpg"><img src="images/calendaris/anteriors/2024/mini/04.jpg" alt="Calendari 2024: abril" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/05.jpg"><img src="images/calendaris/anteriors/2024/mini/05.jpg" alt="Calendari 2024: maig" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/06.jpg"><img src="images/calendaris/anteriors/2024/mini/06.jpg" alt="Calendari 2024: juny" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/07.jpg"><img src="images/calendaris/anteriors/2024/mini/07.jpg" alt="Calendari 2024: juliol" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/08.jpg"><img src="images/calendaris/anteriors/2024/mini/08.jpg" alt="Calendari 2024: agost" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/09.jpg"><img src="images/calendaris/anteriors/2024/mini/09.jpg" alt="Calendari 2024: setembre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/10.jpg"><img src="images/calendaris/anteriors/2024/mini/10.jpg" alt="Calendari 2024: octubre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/11.jpg"><img src="images/calendaris/anteriors/2024/mini/11.jpg" alt="Calendari 2024: novembre" loading="lazy"></button>
+                    <button class="cal-gallery-item" data-full="images/calendaris/anteriors/2024/12.jpg"><img src="images/calendaris/anteriors/2024/mini/12.jpg" alt="Calendari 2024: desembre" loading="lazy"></button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Lightbox -->
@@ -133,10 +203,10 @@
         <img id="calModalImg" src="" alt="">
     </div>
 
-    <script src="script.js"></script>
-    <script src="calendaris.js"></script>
+    <script src="script.js?v=20261210e"></script>
+    <script src="calendaris.js?v=20261210"></script>
     <footer>
-        <p>&copy; 2026 Lola Carandell (lalola). All rights reserved. <a href="copyright.html">Copyright Disclaimer</a></p>
+        <p>&copy; 2026 Lola Carandell (lalola). Tots els drets reservats. <a href="copyright.html">Avís de copyright</a></p>
     </footer>
 </body>
 </html>

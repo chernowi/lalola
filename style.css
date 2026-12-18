@@ -58,18 +58,22 @@
 .menu-icon.scrolled:hover .menu-img-2-red {
     opacity: 1;
 }
+/* El vermell de la web: canviar-lo només aquí */
+:root {
+    --vermell: #ff3434;
+}
 html {
-    background: #ff3434;
+    background: var(--vermell);
 }
 body {
-    background: #ff3434;
+    background: var(--vermell);
     margin: 0;
     font-family: 'Anton', Arial, sans-serif;
 }
 .tatus-title-video {
     width: 100vw;
     min-height: 120px;
-    background: #ff3434;
+    background: var(--vermell);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -83,63 +87,257 @@ body {
     margin: 0 auto;
     display: block;
 }
-/* Galería tatus: 4 por fila, sin márgenes, bordes puntiagudos */
-.gallery-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+/* Vídeos amb fons vermell (gat de la portada, títol de Tatus).
+   El vermell que porten els vídeos no és exactament el de la web.
+   Els convertim a negre sobre blanc i els "multipliquem" sobre el fons:
+   el blanc agafa exactament el vermell de la pàgina i el negre queda negre. */
+.video-vermell {
+    filter: grayscale(1) brightness(4) contrast(2);
+    mix-blend-mode: multiply;
+}
+
+/* Graella de fotos (Tatus, Llibretes, Samarretes):
+   miniatures enganxades, sense marges, d'una vora a l'altra.
+   4 per fila a l'ordinador, 2 al mòbil. */
+.grid-fotos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 0;
+    width: 100%;
     margin: 0;
-    width: 100vw;
-    max-width: 100vw;
+    padding: 0;
 }
-.gallery-row {
-    display: flex;
-    flex-direction: row;
-    justify-content: stretch;
-    gap: 0;
-    width: 100vw;
-}
-.gallery-item {
-    position: relative;
-    width: 25vw;
-    height: calc(25vw * 1.05);
-    min-width: 180px;
-    min-height: 180px;
-    max-width: 400px;
-    max-height: 420px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.grid-fotos > img,
+.grid-foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    object-fit: cover;
+    margin: 0;
     background: #fff;
-    border-radius: 0;
-    overflow: hidden;
-    box-shadow: none;
     cursor: pointer;
-    margin: 0;
-    border: none;
 }
-.gallery-item img,
-.gallery-item video {
+.grid-foto {
+    position: relative;
+    overflow: hidden;
+}
+.grid-foto img,
+.grid-foto video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity 0.2s, transform 0.2s;
+    transition: opacity 0.2s;
 }
-.gallery-item video {
+.grid-foto video {
     position: absolute;
     top: 0; left: 0;
     opacity: 0;
     pointer-events: none;
+}
+.grid-foto.hovered video { opacity: 1; }
+.grid-foto.hovered img { opacity: 0; }
+
+/* Vídeos dins la graella (Samarretes): sempre visibles, es mouen sols */
+.grid-foto.grid-video video {
+    opacity: 1;
+    pointer-events: none;
+}
+.grid-foto.grid-video::after {
+    content: '▶';
+    position: absolute;
+    right: 10px; bottom: 8px;
+    color: #fff;
+    font-size: 20px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    pointer-events: none;
+}
+
+/* Cartells: 3 per fila i proporció de cartell (A3/A4) perquè es vegin sencers */
+.grid-fotos.grid-cartells {
+    grid-template-columns: repeat(3, 1fr);
+}
+.grid-cartells > img {
+    aspect-ratio: 1 / 1.414;
+}
+
+/* Visor de fotos a pantalla completa (amb fletxes) */
+.visor {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.visor[hidden] { display: none; }
+.visor-contingut {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 120px;
+    box-sizing: border-box;
+}
+.visor-contingut img,
+.visor-contingut video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.visor button {
+    position: absolute;
+    z-index: 2;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+.visor button[hidden] { display: none; }
+.visor-tancar { top: 20px; right: 30px; }
+.visor-tancar img { width: 80px; height: 80px; }
+.visor-fletxa { top: 50%; transform: translateY(-50%); }
+.visor-fletxa img { width: 70px; height: 70px; }
+.visor-ant { left: 25px; }
+.visor-seg { right: 25px; }
+.visor button:hover img { opacity: 0.7; }
+.visor-comptador {
+    position: absolute;
+    bottom: 18px; left: 0; right: 0;
+    text-align: center;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
     z-index: 2;
 }
-.gallery-item.hovered video {
-    opacity: 1;
-    pointer-events: auto;
+
+/* Conte (Il·lustracions): es llegeix com un llibre */
+.conte {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px 140px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
 }
-.gallery-item.hovered img {
-    opacity: 0;
+.conte-titol {
+    font-family: 'Anton', Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    color: #fff;
+    margin: 0 0 6px;
 }
+.conte-credits { margin: 0 0 10px; font-size: 1rem; }
+.conte-escolta { margin: 0 0 24px; }
+.conte-escolta a {
+    font-family: 'Anton', Arial, sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    color: #fff;
+    text-decoration: none;
+}
+.conte-escolta a:hover { text-decoration: underline; }
+.conte-llibre {
+    position: relative;
+    background: #fff;
+    border: 3px solid #111;
+    border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
+    box-shadow: 8px 10px 0 #111;
+    padding: 10px;
+    aspect-ratio: 3508 / 2480;
+    overflow: hidden;
+}
+.conte-llibre img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.25s;
+}
+.conte-llibre img.canviant { opacity: 0.2; }
+.conte-zona {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 50%;
+    background: none;
+    border: none;
+    padding: 0;
+}
+.conte-zona-ant { left: 0; cursor: w-resize; }
+.conte-zona-seg { right: 0; cursor: e-resize; }
+.conte-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin: 22px 0 8px;
+}
+.conte-fletxa { background: none; border: none; padding: 0; cursor: pointer; }
+.conte-fletxa img { width: 64px; height: 64px; filter: brightness(0); display: block; }
+.conte-fletxa:hover img { opacity: 0.6; }
+.conte-pagina { font-family: 'Anton', Arial, sans-serif; font-size: 1.6rem; min-width: 90px; }
+.conte-gran {
+    background: none; border: none; cursor: pointer;
+    font-size: 0.95rem; text-decoration: underline; color: #111;
+}
+.conte-miniatures {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin: 30px 0 0;
+}
+.conte-mini {
+    padding: 0;
+    border: 3px solid transparent;
+    background: #fff;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.15s, border-color 0.15s;
+}
+.conte-mini img { display: block; width: 100%; aspect-ratio: 3508 / 2480; object-fit: cover; }
+.conte-mini:hover { opacity: 1; }
+.conte-mini.actual { opacity: 1; border-color: #111; }
+.conte-canco { margin-top: 60px; }
+.conte-canco h3 {
+    font-family: 'Anton', Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: #fff;
+    margin: 0 0 16px;
+}
+.conte-video {
+    max-width: 720px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border: 3px solid #111;
+    box-shadow: 8px 10px 0 #111;
+    background: #000;
+}
+.conte-video video { width: 100%; height: 100%; display: block; background: #000; }
+@media (max-width: 768px) {
+    .conte-llibre { padding: 4px; box-shadow: 5px 6px 0 #111; }
+    .conte-miniatures { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .conte-fletxa img { width: 44px; height: 44px; }
+}
+
+/* Títols animats de Llibretes i Samarretes (mateix lloc i mida de lletra que el de Tatus) */
+.titol-animat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+/* A l'ordinador, espai als costats perquè la icona del menú no tapi el títol */
+@media (min-width: 769px) {
+    .titol-animat {
+        padding: 0 190px;
+        box-sizing: border-box;
+    }
+}
+
 /* Modal styles */
 .tatus-modal {
     display: flex;
@@ -465,19 +663,6 @@ footer a:hover {
         height: 48px;
     }
 
-    /* Tatus gallery: 2 per row */
-    .gallery-row {
-        flex-wrap: wrap;
-    }
-    .gallery-item {
-        width: 50vw;
-        height: calc(50vw * 1.05);
-        min-width: unset;
-        min-height: unset;
-        max-width: unset;
-        max-height: unset;
-    }
-
     /* Modal adjustments */
     .tatus-modal-close img,
     .modal-close img {
@@ -511,6 +696,23 @@ footer a:hover {
     .gallery img {
         height: 180px;
     }
+
+    /* Graella de fotos: 2 per fila */
+    .grid-fotos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .grid-fotos.grid-cartells {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Visor al mòbil: foto a tota pantalla i botons petits */
+    .visor-contingut { padding: 60px 8px; }
+    .visor-tancar { top: 10px; right: 10px; }
+    .visor-tancar img { width: 44px; height: 44px; }
+    .visor-fletxa { top: auto; bottom: 6px; transform: none; }
+    .visor-fletxa img { width: 40px; height: 40px; }
+    .visor-ant { left: 10px; }
+    .visor-seg { right: 10px; }
 
     /* Back button */
     .back-button svg {
@@ -547,12 +749,6 @@ footer a:hover {
         height: 2cm;
         top: 8px;
         left: 8px;
-    }
-
-    /* Tatus gallery: 2 per row, tighter */
-    .gallery-item {
-        width: 50vw;
-        height: calc(50vw * 1.05);
     }
 
     /* Modal arrows smaller */

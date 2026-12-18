@@ -3,19 +3,21 @@
 // =====================================================
 const CALENDARI = {
     obert: true,                 // false = amaga els botons de compra
-    preu: 15,                    // € per calendari
-    enviament: 3,                // € per l'enviament a casa  (PENDENT DE CONFIRMAR)
-    zona: 'Barcelona',          // on fa entregues (en mà)
-    recollida: '[lloc per confirmar]',       // on es recull
-    mida: 'DIN A4',
-    quan: 'Les comandes es preparen al desembre. Si el reculls, la Lola t\'avisarà quan estigui a punt; si te l\'enviem, l\'entreguem durant els dies següents.',
+    preu: 17,                    // € per calendari (comissió de pagament inclosa)
+    maxim: 10,                   // calendaris màxims per comanda
+    enviamentEspanya: 4,         // € per comanda (un sol cop, en compris 1 o més)
+    enviamentEuropa: 8,          // € per comanda (un sol cop). Fora d'Europa no s'envia
+    recollida: 'Barcelona o Ribes',          // PENDENT: llocs exactes de recollida
+    mida: 'DIN A3',
+    quan: 'Les comandes es preparen al desembre. Si el reculls, la Lola t\'avisarà quan estigui a punt; si te l\'enviem, surt per correu durant els dies següents.',
     contacte: { text: '@lalola', url: 'https://instagram.com/' },   // PENDENT: Instagram o correu de la Lola
 
     // Enllaços de pagament de Stripe (Payment Links).
     // Mentre hi posi PENDENT, els botons diran que encara no està obert.
     stripe: {
         recollida: 'PENDENT',    // p. ex. https://buy.stripe.com/xxxxxxxx
-        enviament: 'PENDENT'
+        espanya:   'PENDENT',
+        europa:    'PENDENT'
     },
 
     // Fotos de la galeria (carpeta images/calendaris/)
@@ -36,8 +38,9 @@ const CALENDARI = {
 document.addEventListener('DOMContentLoaded', function() {
     const fill = (sel, val) => document.querySelectorAll(sel).forEach(el => el.textContent = val);
     fill('.js-preu', CALENDARI.preu);
-    fill('.js-enviament', CALENDARI.enviament);
-    fill('.js-zona', CALENDARI.zona);
+    fill('.js-maxim', CALENDARI.maxim);
+    fill('.js-env-espanya', CALENDARI.enviamentEspanya);
+    fill('.js-env-europa', CALENDARI.enviamentEuropa);
     fill('.js-recollida', CALENDARI.recollida);
     fill('.js-mida', CALENDARI.mida);
     fill('.js-quan', CALENDARI.quan);
