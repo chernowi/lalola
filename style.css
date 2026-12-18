@@ -80,7 +80,8 @@ body {
     margin: 0;
     padding: 0;
 }
-.tatus-title-video video {
+.tatus-title-video video,
+.tatus-title-video img {
     width: 100%;
     max-width: 600px;
     height: auto;
@@ -100,7 +101,6 @@ body {
     width: 90vw;
     height: 90vh;
     object-fit: contain;
-    background: var(--vermell);
     display: block;
 }
 .portada-banner {
@@ -128,7 +128,10 @@ body {
     .portada-banner { animation: none; }
 }
 @media (max-width: 768px) {
-    .portada-banner { right: 4vw; top: 12vh; width: 52vw; min-width: 0; }
+    /* Al mòbil: el banner a dalt i el gat a sota, sense trepitjar-se */
+    .portada { flex-direction: column; justify-content: center; gap: 2vh; height: 100svh; padding: 70px 0 20px; box-sizing: border-box; }
+    .portada-banner { position: static; order: -1; width: 74vw; max-width: 360px; min-width: 0; }
+    .portada-gat { width: 92vw; height: auto; max-height: 55svh; }
 }
 
 /* Vídeos amb fons vermell (gat de la portada, títol de Tatus).
@@ -869,13 +872,15 @@ footer a:hover {
         padding-top: 50px;
         min-height: 80px;
     }
-    .tatus-title-video video {
+    .tatus-title-video video,
+.tatus-title-video img {
         max-width: 90%;
     }
 }
-/* ===== Icones d'Instagram i correu (cantonada de dalt a la dreta) ===== */
+/* ===== Icones d'Instagram i correu (cantonada de dalt a la dreta) =====
+   Es queden a dalt de la pàgina (no baixen amb l'scroll, el menú sí) */
 .xarxes {
-    position: fixed;
+    position: absolute;
     top: 26px;
     right: 26px;
     z-index: 1001;
@@ -901,10 +906,10 @@ footer a:hover {
     stroke-linejoin: round;
 }
 .xarxes svg .ple { fill: currentColor; stroke: none; }
+.xarxes img { display: block; width: 100%; height: 100%; object-fit: contain; }
 @media (max-width: 768px) {
     .xarxes { top: 18px; right: 16px; gap: 10px; }
     .xarxes a { width: 36px; height: 36px; }
-    body[data-menu-quiet] .xarxes { position: absolute; }
 }
 
 /* Avís quan es copia el correu */
@@ -933,4 +938,15 @@ footer a:hover {
     display: inline-block;
     margin: 0 0.08em;
     transform: scale(1.6);
+}
+
+/* ===== Mòbil: retocs generals ===== */
+@media (max-width: 768px) {
+    /* el peu de pàgina va al final (no tapa les fotos) */
+    footer { position: static; }
+}
+@media (max-width: 480px) {
+    /* Llibretes: cada foto d'amplada sencera */
+    .gallery { gap: 12px; padding: 12px; max-width: 100%; }
+    .gallery img { width: 100%; height: auto; max-width: 520px; }
 }

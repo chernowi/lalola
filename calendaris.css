@@ -375,3 +375,10 @@ html:has(body.cal-page) { background: #ffe380; }
 @media (max-width: 768px) {
     .cal-opcions { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
 }
+
+/* Requadre de contacte dibuixat per la Lola, amb zones clicables a sobre */
+.cal-contacte{position:relative;max-width:620px;margin:0 auto}
+.cal-contacte img{display:block;width:100%;height:auto}
+.cal-contacte a{position:absolute;left:2%;width:96%;display:block}
+.cal-contacte a:hover{background:rgba(255,255,255,.25)}
+.cal-h2-img img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
