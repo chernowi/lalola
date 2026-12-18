@@ -490,7 +490,7 @@ body {
     height: 100%;
     width: 0; /* Initially hidden */
     position: fixed;
-    z-index: 20; /* Higher than menu-icon */
+    z-index: 1100; /* per sobre del botó de menú i de les icones d'Insta i correu */
     top: 0;
     left: 0;
     background-color: #111; /* Dark background for the menu */
@@ -950,3 +950,8 @@ footer a:hover {
     .gallery { gap: 12px; padding: 12px; max-width: 100%; }
     .gallery img { width: 100%; height: auto; max-width: 520px; }
 }
+
+/* Logos i targetes: quadres blancs amb el logo sencer (sense retallar). 5 per fila, 3 al mòbil */
+.grid-logos { grid-template-columns: repeat(5, 1fr); }
+.grid-logos > img { aspect-ratio: 1 / 1; object-fit: contain; background: #fff; padding: 6%; box-sizing: border-box; }
+@media (max-width: 768px) { .grid-logos { grid-template-columns: repeat(3, 1fr); } }
