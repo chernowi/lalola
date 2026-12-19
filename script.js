@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     // Vídeos dins les graelles: només es reprodueixen quan es veuen a la pantalla
-    const vids = document.querySelectorAll('.grid-video video');
+    const vids = document.querySelectorAll('.grid-video video:not([preload="none"])'); // els pesats (preload=none) només es veuen en clicar
     if (vids.length && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(function(entries) {
             entries.forEach(function(en) {
