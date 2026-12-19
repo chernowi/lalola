@@ -1,0 +1,12 @@
+# Configuració de Netlify per a lola.cat
+# (La resta de paràmetres —carpeta publicada, etc.— segueixen els del panell de Netlify.)
+
+[functions]
+  directory = "netlify/functions"
+
+# Zona privada de comandes: que no surti als cercadors ni quedi a la memòria cau
+[[headers]]
+  for = "/comandes*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

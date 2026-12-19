@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Comandes - Lalola</title>
+    <link rel="icon" href="lalola_blanco.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <style>
+        :root { --groc: #ffe380; --blau: #1017e1; --rosa: #e85fc4; }
+        html, body { margin: 0; background: var(--groc); color: #111; font-family: Arial, Helvetica, sans-serif; }
+        main { max-width: 1200px; margin: 0 auto; padding: 30px 16px 60px; }
+        h1 { font-family: 'Anton', Arial, sans-serif; font-weight: 400; font-size: clamp(2.6rem, 9vw, 4.5rem); margin: 0 0 6px; }
+        .sub { margin: 0 0 24px; }
+        .acces { display: flex; gap: 10px; flex-wrap: wrap; max-width: 420px; }
+        .acces input { flex: 1; min-width: 180px; font-size: 1.1rem; padding: 12px; border: 2px solid #111; background: #fff; }
+        .boto { font-family: 'Anton', Arial, sans-serif; font-size: 1.1rem; letter-spacing: 1px; background: #111; color: #fff;
+                border: none; padding: 12px 20px; cursor: pointer; }
+        .boto:hover { background: #000; transform: rotate(-1deg); }
+        .error { color: #b00020; font-weight: bold; }
+        .cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .botons { display: flex; gap: 10px; flex-wrap: wrap; }
+        .actualitzat { font-size: 0.9rem; margin: 4px 0 20px; }
+        .xifres { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+        .xifres li { background: #fff; border: 2px solid #111; padding: 14px; }
+        .xifres b { display: block; font-family: 'Anton', Arial, sans-serif; font-weight: 400; font-size: 2rem; line-height: 1.1; }
+        .xifres li.gran { background: #111; color: var(--groc); }
+        .xifres span { font-size: 0.9rem; }
+        .taula-wrap { overflow-x: auto; background: #fff; border: 2px solid #111; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+        th { background: #111; color: #fff; font-weight: bold; white-space: nowrap; }
+        td.num { text-align: right; white-space: nowrap; }
+        tr.retornat td { text-decoration: line-through; color: #999; }
+        .etiqueta { display: inline-block; padding: 2px 8px; font-weight: bold; font-size: 0.8rem; color: #fff; white-space: nowrap; }
+        .t-Recollida { background: #111; }
+        .t-Espanya { background: var(--blau); }
+        .t-Europa { background: var(--rosa); }
+        .nota { font-size: 0.85rem; margin-top: 12px; }
+        a { color: #111; }
+    </style>
+</head>
+<body>
+<main>
+    <!-- Accés -->
+    <section id="acces">
+        <h1>COMANDES</h1>
+        <p class="sub">Zona privada de la Lola.</p>
+        <form id="form-acces" class="acces">
+            <input type="password" id="contrasenya" placeholder="Contrasenya" autocomplete="current-password" required>
+            <button class="boto" type="submit">ENTRA</button>
+        </form>
+        <p class="error" id="error" hidden></p>
+    </section>
+
+    <!-- Resum i llista -->
+    <section id="panell" hidden>
+        <div class="cap">
+            <h1>COMANDES</h1>
+            <div class="botons">
+                <button class="boto" type="button" id="refresca">↻ ACTUALITZA</button>
+                <button class="boto" type="button" id="descarrega">⬇ DESCARREGA EXCEL</button>
+            </div>
+        </div>
+        <p class="actualitzat" id="actualitzat"></p>
+
+        <ul class="xifres" id="totals"></ul>
+
+        <div class="taula-wrap">
+            <table>
+                <thead><tr>
+                    <th>#</th><th>Data</th><th>Nom</th><th>Com</th><th>Calend.</th>
+                    <th>Contacte</th><th>Adreça d'enviament</th><th>Nota</th><th>Cobrat</th>
+                </tr></thead>
+                <tbody id="files"></tbody>
+            </table>
+        </div>
+        <p class="nota">Les comandes retornades surten ratllades i no compten als totals.
+            "Net" és el que arriba al banc de la Lola, ja descomptada la comissió de Stripe.</p>
+    </section>
+</main>
+
+<script>
+const API = '/api/comandes';
+const CLAU_SESSIO = 'lola-comandes';
+let dades = [];
+
+const euros = n => n.toLocaleString('ca-ES', { style: 'currency', currency: 'EUR' });
+const dia = t => new Date(t * 1000).toLocaleString('ca-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// Dades inventades per provar la pàgina en local: comandes.html?demo
+function demo() {
+    const t0 = Math.floor(Date.now() / 1000) - 86400 * 4;
+    const f = (i, nom, tipus, unitats, adreca, nota, retornat) => {
+        const enviament = tipus === 'Espanya' ? 4 : tipus === 'Europa' ? 8 : 0;
+        const cobrat = 17 * unitats + enviament;
+        const comissio = Math.round((cobrat * 0.015 + 0.25) * 100) / 100;
+        return { data: t0 + i * 30000, nom, correu: nom.split(' ')[0].toLowerCase() + '@exemple.cat',
+                 telefon: '+34 600 00' + (10 + i) + ' 0' + i, tipus, unitats, adreca, nota, enviament,
+                 descompte: 0, cobrat, comissio, net: cobrat - comissio, retornat: !!retornat };
+    };
+    return [
+        f(0, 'Laia Ferrer', 'Recollida', 2, '', 'Un és per regalar!'),
+        f(1, 'Jordi Puig', 'Espanya', 1, 'C/ Major 12, 2n 1a, 25001 Lleida, ES', ''),
+        f(2, 'Marie Dupont', 'Europa', 1, '4 rue des Fleurs, 75011 Paris, FR', ''),
+        f(3, 'Marta Soler', 'Recollida', 1, '', ''),
+        f(4, 'Pau Vidal', 'Espanya', 3, 'Av. Diagonal 300, 08013 Barcelona, ES', 'Truqueu abans, si us plau', true),
+        f(5, 'Anna Roig', 'Espanya', 1, 'Pl. de la Vila 3, 08810 Sant Pere de Ribes, ES', ''),
+    ];
+}
+
+async function carrega() {
+    const err = document.getElementById('error');
+    err.hidden = true;
+    if (location.search.includes('demo')) return mostra(demo(), Date.now() / 1000);
+    const r = await fetch(API, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ contrasenya: sessionStorage.getItem(CLAU_SESSIO) || '' }),
+    }).catch(() => null);
+    const d = r ? await r.json().catch(() => ({})) : { error: 'No hi ha connexió' };
+    if (!r || !r.ok) {
+        if (r && r.status === 401) sessionStorage.removeItem(CLAU_SESSIO);
+        document.getElementById('panell').hidden = true;
+        document.getElementById('acces').hidden = false;
+        err.textContent = d.error || 'Error';
+        err.hidden = false;
+        return;
+    }
+    mostra(d.comandes, d.actualitzat);
+}
+
+function mostra(llista, actualitzat) {
+    dades = llista;
+    document.getElementById('acces').hidden = true;
+    document.getElementById('panell').hidden = false;
+    document.getElementById('actualitzat').textContent = 'Actualitzat: ' + dia(actualitzat);
+
+    const bones = llista.filter(c => !c.retornat);
+    const suma = (arr, k) => arr.reduce((s, c) => s + (c[k] || 0), 0);
+    const per = t => bones.filter(c => c.tipus === t);
+    const cobrat = suma(bones, 'cobrat');
+    const comissio = bones.reduce((s, c) => s + (c.comissio ?? (c.cobrat * 0.015 + 0.25)), 0);
+    const aprox = bones.some(c => c.net === null);
+
+    document.getElementById('totals').innerHTML = [
+        [suma(bones, 'unitats'), 'calendaris venuts', 'gran'],
+        [per('Espanya').length, 'enviaments nacionals (' + suma(per('Espanya'), 'unitats') + ' calendaris)'],
+        [per('Europa').length, 'enviaments internacionals (' + suma(per('Europa'), 'unitats') + ' calendaris)'],
+        [per('Recollida').length, 'recollides (' + suma(per('Recollida'), 'unitats') + ' calendaris)'],
+        [euros(cobrat), 'diners recaptats', 'gran'],
+        [euros(cobrat - comissio), 'diners nets' + (aprox ? ' (aprox.)' : ''), 'gran'],
+    ].map(([n, t, c]) => `<li class="${c || ''}"><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('');
+
+    let n = 0;
+    document.getElementById('files').innerHTML = llista.map(c => `
+        <tr class="${c.retornat ? 'retornat' : ''}">
+            <td>${c.retornat ? '–' : ++n}</td>
+            <td>${dia(c.data)}</td>
+            <td><b>${esc(c.nom)}</b></td>
+            <td><span class="etiqueta t-${esc(c.tipus)}">${esc(c.tipus)}</span></td>
+            <td class="num"><b>${c.unitats}</b></td>
+            <td><a href="mailto:${esc(c.correu)}">${esc(c.correu)}</a><br><a href="tel:${esc(c.telefon)}">${esc(c.telefon)}</a></td>
+            <td>${esc(c.adreca) || '—'}</td>
+            <td>${esc(c.nota) || ''}</td>
+            <td class="num">${euros(c.cobrat)}</td>
+        </tr>`).join('') || '<tr><td colspan="9">Encara no hi ha cap comanda.</td></tr>';
+}
+
+function csv() {
+    const cel = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const coma = n => n === null || n === undefined ? '' : String(n).replace('.', ',');
+    const files = [['Data', 'Nom', 'Correu', 'Telèfon', 'Com', 'Calendaris', "Adreça d'enviament", 'Nota',
+                    'Enviament', 'Descompte', 'Cobrat', 'Comissió Stripe', 'Net', 'Retornat']]
+        .concat(dades.map(c => [new Date(c.data * 1000).toLocaleString('ca-ES'), c.nom, c.correu, c.telefon, c.tipus,
+            c.unitats, c.adreca, c.nota, coma(c.enviament), coma(c.descompte), coma(c.cobrat), coma(c.comissio),
+            coma(c.net), c.retornat ? 'sí' : '']));
+    // ; i BOM perquè l'Excel en català/castellà ho obri bé
+    const blob = new Blob(['\ufeff' + files.map(f => f.map(cel).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'comandes-calendari-2027.csv' });
+    a.click();
+}
+
+document.getElementById('form-acces').addEventListener('submit', e => {
+    e.preventDefault();
+    sessionStorage.setItem(CLAU_SESSIO, document.getElementById('contrasenya').value);
+    carrega();
+});
+document.getElementById('refresca').addEventListener('click', carrega);
+document.getElementById('descarrega').addEventListener('click', csv);
+if (sessionStorage.getItem(CLAU_SESSIO) || location.search.includes('demo')) carrega();
+</script>
+</body>
+</html>
