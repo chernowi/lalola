@@ -1053,3 +1053,12 @@ footer a:hover {
     .logos-gallery { column-count: 2; column-gap: 6px; padding: 6px; }
     .logos-gallery img { width: 100%; margin-bottom: 6px; }
 }
+
+/* ===== Contacte ===== */
+.contacte { padding: 110px 16px 60px; }
+.contacte-dibuix { position: relative; max-width: 620px; margin: 0 auto; }
+.contacte-dibuix img { display: block; width: 100%; height: auto; }
+.contacte-dibuix a { position: absolute; left: 6%; width: 90%; display: block; }
+.contacte-dibuix a:hover { background: rgba(255,255,255,.15); }
+.side-menu a.menu-contacte img { height: 1.6em; width: auto; vertical-align: middle; }
+@media (max-width: 768px) { .contacte { padding-top: 90px; } }
