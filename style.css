@@ -1086,3 +1086,11 @@ footer a:hover {
 .contacte-dibuix a:hover { background: rgba(255,255,255,.15); }
 .side-menu a.menu-contacte img { height: 1.6em; width: auto; vertical-align: middle; }
 @media (max-width: 768px) { .contacte { padding-top: 90px; } }
+
+/* ===== Portada (19/12): banner més petit a dalt a la dreta, info més amunt ===== */
+.portada-banner { top: 3vh; right: 2vw; width: 15vw; max-width: 240px; min-width: 150px; }
+.portada-info-lola { margin-top: -17vh; }
+@media (max-width: 768px) {
+    .portada-banner { width: 42vw; max-width: 200px; margin-right: 3vw; }
+    .portada-info-lola { margin-top: -7vh; }
+}
