@@ -1,54 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Libretas - Lalola</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Llibretes - Lalola</title>
+    <link rel="stylesheet" href="style.css?v=20261219">
     <link rel="icon" href="lalola_blanco.png" type="image/png">
 </head>
-<body style="background-color: #ff3434; display: block; text-align: center; overflow-y: auto;">
+<body data-menu-negre style="display: block; text-align: center; overflow-y: auto;">
     <div id="side-menu" class="side-menu">
-        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Close"></button>
+        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Tancar"></button>
         <nav>
-            <a href="index.html">Home</a>
-            <a href="tatus.html">Tatus</a>
-            <a href="libretas.html">Libretas</a>
-            <a href="samarretes.html">Samarretes</a>
+            <a href='/'>Inici</a>
+            <a href='/calendaris'>Calendaris</a>
+            <a href='/tatus'>Tatus</a>
+            <a href='/cartells'>Cartells</a>
+            <a href='/samarretes'>Samarretes</a>
+            <a href='/logos'>Logos</a>
+            <a href='/il-lustracions'>Conte il<span class="punt-volat">·</span>lustrat</a>
+            <a href='/libretas'>Llibretes</a>
         </nav>
     </div>
 
+    <div class="xarxes">
+        <a href="https://www.instagram.com/holasoclalola_/" target="_blank" rel="noopener" aria-label="Instagram de la Lola (@holasoclalola_)"><img src="images/icons/lola/insta.png" alt="" draggable="false"></a>
+        <a href="mailto:lola.carandell@gmail.com" aria-label="Escriu un correu a la Lola"><img src="images/icons/lola/correu.png" alt="" draggable="false"></a>
+    </div>
+
     <div class="menu-icon" id="menu-icon">
-        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menu" draggable="false">
-        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menu" draggable="false">
-        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menu" draggable="false">
-        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menu" draggable="false">
+        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menú" draggable="false">
+        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menú" draggable="false">
+        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menú" draggable="false">
+        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menú" draggable="false">
     </div>
 
-    <h1>Sketchbooks</h1>
-    <div class="gallery">
-        <img src="images/libretas/chile en mis manos 4.jpg" alt="Libreta Chile en mis manos 4">
-        <img src="images/libretas/chile en mis manos 5.jpg" alt="Libreta Chile en mis manos 5">
-        <img src="images/libretas/chile en mis manos 6.jpg" alt="Libreta Chile en mis manos 6">
-        <img src="images/libretas/chile en mis manos 7.jpg" alt="Libreta Chile en mis manos 7">
-        <img src="images/libretas/chile en mis manos 8.jpg" alt="Libreta Chile en mis manos 8">
-        <img src="images/libretas/chile en mis manos 9.jpg" alt="Libreta Chile en mis manos 9">
-        <img src="images/libretas/chile en mis manos 12.jpg" alt="Libreta Chile en mis manos 12">
-        <img src="images/libretas/chile en mis manos 13.jpg" alt="Libreta Chile en mis manos 13">
-        <img src="images/libretas/chile en mis manos 14.jpg" alt="Libreta Chile en mis manos 14">
-        <img src="images/libretas/chile en mis manos 15.jpg" alt="Libreta Chile en mis manos 15">
+    <div class="tatus-title-video titol-animat">
+        <picture>
+            <source srcset="images/titols/llibretes-lola.png" media="(prefers-reduced-motion: reduce)">
+            <img src="images/titols/llibretes-lola.webp" alt="Llibretes" style="max-width:900px">
+        </picture>
     </div>
-    
-    <!-- Modal for image lightbox -->
-    <div id="imageModal" class="modal">
-        <span class="modal-close"><img src="images/icons/close_icon.png" alt="Close"></span>
-        <img class="modal-content" id="modalImage" src="" alt="">
+    <div class="gallery" data-visor>
+        <img src="images/libretas/chile en mis manos 4.jpg" data-full="images/libretas/chile en mis manos 4.jpg" alt="Llibreta «Chile en mis manos», pàgina 4">
+        <img src="images/libretas/chile en mis manos 5.jpg" data-full="images/libretas/chile en mis manos 5.jpg" alt="Llibreta «Chile en mis manos», pàgina 5">
+        <img src="images/libretas/chile en mis manos 6.jpg" data-full="images/libretas/chile en mis manos 6.jpg" alt="Llibreta «Chile en mis manos», pàgina 6">
+        <img src="images/libretas/chile en mis manos 7.jpg" data-full="images/libretas/chile en mis manos 7.jpg" alt="Llibreta «Chile en mis manos», pàgina 7">
+        <img src="images/libretas/chile en mis manos 8.jpg" data-full="images/libretas/chile en mis manos 8.jpg" alt="Llibreta «Chile en mis manos», pàgina 8">
+        <img src="images/libretas/chile en mis manos 9.jpg" data-full="images/libretas/chile en mis manos 9.jpg" alt="Llibreta «Chile en mis manos», pàgina 9">
+        <img src="images/libretas/chile en mis manos 12.jpg" data-full="images/libretas/chile en mis manos 12.jpg" alt="Llibreta «Chile en mis manos», pàgina 12">
+        <img src="images/libretas/chile en mis manos 13.jpg" data-full="images/libretas/chile en mis manos 13.jpg" alt="Llibreta «Chile en mis manos», pàgina 13">
+        <img src="images/libretas/chile en mis manos 14.jpg" data-full="images/libretas/chile en mis manos 14.jpg" alt="Llibreta «Chile en mis manos», pàgina 14">
+        <img src="images/libretas/chile en mis manos 15.jpg" data-full="images/libretas/chile en mis manos 15.jpg" alt="Llibreta «Chile en mis manos», pàgina 15">
     </div>
 
-    <!-- Add more content as needed -->
-    <script src="script.js"></script>
+    <script src="script.js?v=20261219"></script>
     <footer>
-        <p>&copy; 2025 Lalola. All rights reserved. <a href="copyright.html">Copyright Disclaimer</a></p>
+        <p>&copy; 2026 Lola Carandell (lalola). Tots els drets reservats. <a href='/copyright'>Avís de copyright</a></p>
     </footer>
 </body>
 </html>

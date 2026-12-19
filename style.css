@@ -58,88 +58,418 @@
 .menu-icon.scrolled:hover .menu-img-2-red {
     opacity: 1;
 }
+/* El vermell de la web: canviar-lo només aquí */
+:root {
+    --vermell: #ff3434;
+}
 html {
-    background: #ff3434;
+    background: var(--vermell);
 }
 body {
-    background: #ff3434;
+    background: var(--vermell);
     margin: 0;
     font-family: 'Anton', Arial, sans-serif;
+}
+html.pagina-logos,
+body.pagina-logos {
+    background: #000;
+}
+.pagina-logos .tatus-title-video {
+    background: #000;
+}
+.pagina-logos .menu-icon .menu-img-1,
+.pagina-logos .menu-icon .menu-img-2,
+.pagina-logos .menu-icon .menu-img-1-red {
+    opacity: 0;
+}
+.pagina-logos .menu-icon .menu-img-1-red {
+    opacity: 1;
+}
+.pagina-logos .menu-icon .menu-img-2-red {
+    opacity: 0;
+}
+.pagina-logos .menu-icon:hover .menu-img-1-red {
+    opacity: 0;
+}
+.pagina-logos .menu-icon:hover .menu-img-2-red {
+    opacity: 1;
+}
+.pagina-logos .xarxes a {
+    color: var(--vermell);
+}
+.pagina-logos .xarxes img {
+    filter: brightness(0) saturate(100%) invert(31%) sepia(94%) saturate(4670%) hue-rotate(344deg) brightness(105%) contrast(106%);
 }
 .tatus-title-video {
     width: 100vw;
     min-height: 120px;
-    background: #ff3434;
+    background: var(--vermell);
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0;
     padding: 0;
 }
-.tatus-title-video video {
+.tatus-title-video video,
+.tatus-title-video img {
     width: 100%;
     max-width: 600px;
     height: auto;
     margin: 0 auto;
     display: block;
 }
-/* Galería tatus: 4 por fila, sin márgenes, bordes puntiagudos */
-.gallery-grid {
+/* Portada: el gat al centre i, a la dreta i una mica més amunt, el banner del calendari (enllaç a Calendaris) */
+.portada {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    margin: 0;
-    width: 100vw;
-    max-width: 100vw;
-}
-.gallery-row {
-    display: flex;
-    flex-direction: row;
-    justify-content: stretch;
-    gap: 0;
-    width: 100vw;
-}
-.gallery-item {
-    position: relative;
-    width: 25vw;
-    height: calc(25vw * 1.05);
-    min-width: 180px;
-    min-height: 180px;
-    max-width: 400px;
-    max-height: 420px;
-    display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    border-radius: 0;
-    overflow: hidden;
-    box-shadow: none;
-    cursor: pointer;
-    margin: 0;
-    border: none;
+    width: 100vw;
+    min-height: 100vh;
+    height: auto;
+    padding: 5vh 0 70px;
+    box-sizing: border-box;
 }
-.gallery-item img,
-.gallery-item video {
+.portada-contingut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(90vw, 87.8vh);
+}
+.portada-gat {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+.portada-info-lola {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: -1.5vh;
+}
+.portada-banner {
+    position: absolute;
+    right: 5vw;
+    top: 14vh;
+    display: block;
+    width: 29vw;
+    max-width: 460px;
+    min-width: 190px;
+    animation: banner-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.6s both;
+}
+.portada-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.2s;
+}
+.portada-banner:hover img { transform: rotate(-3deg) scale(1.05); }
+@keyframes banner-pop {
+    from { transform: scale(0) rotate(-12deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .portada-banner { animation: none; }
+}
+@media (max-width: 768px) {
+    /* Al mòbil: el banner a dalt i el gat a sota, sense trepitjar-se */
+    .portada { justify-content: center; gap: 2vh; min-height: 100svh; height: auto; padding: 70px 0 20px; }
+    .portada-banner { position: static; order: -1; width: 74vw; max-width: 360px; min-width: 0; }
+    .portada-contingut { width: min(92vw, 53.8svh); }
+}
+
+/* Vídeos amb fons vermell (gat de la portada, títol de Tatus).
+   El vermell que porten els vídeos no és exactament el de la web.
+   Els convertim a negre sobre blanc i els "multipliquem" sobre el fons:
+   el blanc agafa exactament el vermell de la pàgina i el negre queda negre. */
+.video-vermell {
+    filter: grayscale(1) brightness(4) contrast(2);
+    mix-blend-mode: multiply;
+}
+
+/* Graella de fotos (Tatus, Llibretes, Samarretes):
+   miniatures enganxades, sense marges, d'una vora a l'altra.
+   4 per fila a l'ordinador, 2 al mòbil. */
+.grid-fotos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+.grid-fotos > img,
+.grid-foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    object-fit: cover;
+    margin: 0;
+    background: #fff;
+    cursor: pointer;
+}
+.grid-foto {
+    position: relative;
+    overflow: hidden;
+}
+.grid-foto img,
+.grid-foto video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity 0.2s, transform 0.2s;
+    transition: opacity 0.2s;
 }
-.gallery-item video {
+.grid-foto video {
     position: absolute;
     top: 0; left: 0;
     opacity: 0;
     pointer-events: none;
+}
+.grid-foto.hovered video { opacity: 1; }
+.grid-foto.hovered img { opacity: 0; }
+
+/* Vídeos dins la graella (Samarretes): sempre visibles, es mouen sols */
+.grid-foto.grid-video video {
+    opacity: 1;
+    pointer-events: none;
+}
+.grid-foto.grid-video::after {
+    content: '▶';
+    position: absolute;
+    right: 10px; bottom: 8px;
+    color: #fff;
+    font-size: 20px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    pointer-events: none;
+}
+
+/* Cartells: 3 per fila i proporció de cartell (A3/A4) perquè es vegin sencers */
+.grid-fotos.grid-cartells {
+    grid-template-columns: repeat(3, 1fr);
+}
+.grid-cartells > img {
+    aspect-ratio: 1 / 1.414;
+}
+
+/* Visor de fotos a pantalla completa (amb fletxes) */
+.visor {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.visor[hidden] { display: none; }
+.visor-contingut {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 120px;
+    box-sizing: border-box;
+}
+.visor-contingut img,
+.visor-contingut video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.visor button {
+    position: absolute;
+    z-index: 2;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+.visor button[hidden] { display: none; }
+.visor-tancar { top: 20px; right: 30px; }
+.visor-tancar img { width: 80px; height: 80px; }
+.visor-fletxa { top: 50%; transform: translateY(-50%); }
+.visor-fletxa img { width: 70px; height: 70px; }
+.visor-ant { left: 25px; }
+.visor-seg { right: 25px; }
+.visor button:hover img { opacity: 0.7; }
+.visor-comptador {
+    position: absolute;
+    bottom: 18px; left: 0; right: 0;
+    text-align: center;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
     z-index: 2;
 }
-.gallery-item.hovered video {
-    opacity: 1;
-    pointer-events: auto;
+
+/* Conte (Il·lustracions): es llegeix com un llibre */
+.conte {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px 140px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
 }
-.gallery-item.hovered img {
+.conte-titol {
+    font-family: 'Anton', Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    color: #fff;
+    margin: 0 0 6px;
+}
+.conte-titol img {
+    display: block;
+    width: min(100%, 900px);
+    height: auto;
+    margin: 0 auto;
+}
+.conte-credits { margin: 0 0 10px; font-size: 1rem; }
+.conte-escolta { margin: 0 0 24px; }
+.conte-escolta a {
+    font-family: 'Anton', Arial, sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    color: #fff;
+    text-decoration: none;
+}
+.conte-escolta a:hover { text-decoration: underline; }
+.conte-llibre {
+    position: relative;
+    background: #fff;
+    padding: 0;
+    aspect-ratio: 3508 / 2480;
+    overflow: hidden;
+}
+.conte-llibre img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.25s;
+}
+.conte-llibre img.canviant { opacity: 0.2; }
+.conte-zona {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 50%;
+    background: none;
+    border: none;
+    padding: 0;
+}
+.conte-zona-ant { left: 0; cursor: w-resize; }
+.conte-zona-seg { right: 0; cursor: e-resize; }
+.conte-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin: 22px 0 8px;
+}
+.conte-fletxa { background: none; border: none; padding: 0; cursor: pointer; }
+.conte-fletxa img { width: 64px; height: 64px; filter: brightness(0); display: block; }
+.conte-fletxa:hover img { opacity: 0.6; }
+.conte-pagina { font-family: 'Anton', Arial, sans-serif; font-size: 1.6rem; min-width: 90px; }
+.conte-gran {
+    background: none; border: none; cursor: pointer;
+    font-size: 0.95rem; text-decoration: underline; color: #111;
+}
+.conte-miniatures {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin: 30px 0 0;
+}
+.conte-mini {
+    padding: 0;
+    border: 3px solid transparent;
+    background: #fff;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.15s, border-color 0.15s;
+}
+.conte-mini img { display: block; width: 100%; aspect-ratio: 3508 / 2480; object-fit: cover; }
+.conte-mini:hover { opacity: 1; }
+.conte-mini.actual { opacity: 1; border-color: #111; }
+.conte-canco { margin-top: 60px; }
+.conte-canco h3 {
+    font-family: 'Anton', Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: #fff;
+    margin: 0 0 16px;
+}
+.conte-canco h3 img {
+    display: block;
+    width: min(100%, 720px);
+    height: auto;
+    margin: 0 auto;
+}
+.conte-video {
+    max-width: 720px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    background: transparent;
+}
+.conte-video video { width: 100%; height: 100%; display: block; background: transparent; }
+/* La icona del menú no ha de tapar el conte: a l'ordinador, marge als costats */
+@media (min-width: 769px) {
+    .conte { padding-left: 200px; padding-right: 200px; max-width: 1500px; }
+}
+/* Al mòbil, la icona es queda a dalt de tot (no segueix en baixar) */
+@media (max-width: 768px) {
+    body[data-menu-quiet] .menu-icon { position: absolute; }
+}
+@media (max-width: 768px) {
+    .conte-miniatures { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .conte-fletxa img { width: 44px; height: 44px; }
+}
+
+/* Títols animats de Llibretes i Samarretes (mateix lloc i mida de lletra que el de Tatus) */
+.titol-animat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+/* A l'ordinador, espai als costats perquè la icona del menú no tapi el títol */
+@media (min-width: 769px) {
+    .titol-animat {
+        padding: 0 190px;
+        box-sizing: border-box;
+    }
+}
+
+.titol-alternant {
+    display: grid;
+    align-items: center;
+}
+.titol-alternant img {
+    grid-area: 1 / 1;
+    max-width: 1080px;
+    transition: opacity 0.15s ease;
+}
+.titol-alternant .titol-alternant-2 {
     opacity: 0;
 }
+.titol-alternant.titol-alternant-actiu .titol-alternant-1 {
+    opacity: 0;
+}
+.titol-alternant.titol-alternant-actiu .titol-alternant-2 {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .titol-alternant img,
+    .titol-alternant.titol-alternant-actiu img {
+        transition: none;
+    }
+}
+
 /* Modal styles */
 .tatus-modal {
     display: flex;
@@ -212,7 +542,8 @@ body {
 /* Ensure mainContent on index page allows for flex positioning */
 .main-content-index {
     width: 100%;
-    height: 100%;
+    height: auto;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -241,7 +572,7 @@ body {
     height: 100%;
     width: 0; /* Initially hidden */
     position: fixed;
-    z-index: 20; /* Higher than menu-icon */
+    z-index: 1100; /* per sobre del botó de menú i de les icones d'Insta i correu */
     top: 0;
     left: 0;
     background-color: #111; /* Dark background for the menu */
@@ -344,14 +675,33 @@ body {
     width: auto; /* Width will adjust to maintain aspect ratio */
     max-width: 100%; /* Ensure images don't overflow their flex item container if they are very wide */
     object-fit: cover; /* Scales and crops images to fill the dimensions */
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border-radius: 0;
+    box-shadow: none;
     transition: transform 0.2s ease-in-out;
 }
 
 .gallery img:hover {
     transform: scale(1.05); /* Slight zoom effect on hover */
     cursor: pointer;
+}
+
+.logos-gallery {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    column-count: 5;
+    column-gap: 8px;
+}
+.logos-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    margin: 0 0 8px;
+    break-inside: avoid;
+    position: relative;
 }
 
 /* Modal/Lightbox Styles */
@@ -443,4 +793,263 @@ footer a {
 footer a:hover {
     color: #fff;
     text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE / MOBILE STYLES
+   ======================================== */
+
+/* Tablets and small screens */
+@media (max-width: 768px) {
+    /* Smaller menu icon */
+    .menu-icon {
+        width: 2.5cm;
+        height: 2.5cm;
+        top: 10px;
+        left: 10px;
+    }
+
+    /* Side menu close button */
+    .menu-close img {
+        width: 48px;
+        height: 48px;
+    }
+
+    /* Modal adjustments */
+    .tatus-modal-close img,
+    .modal-close img {
+        width: 56px;
+        height: 56px;
+    }
+    .tatus-modal-close {
+        top: 15px;
+        right: 15px;
+    }
+    .modal-close {
+        top: 10px;
+        right: 15px;
+    }
+    .tatus-modal-arrow {
+        width: 60px;
+        height: 60px;
+    }
+    .tatus-modal-arrow img {
+        width: 32px;
+        height: 32px;
+    }
+    .tatus-modal-arrow-left { left: 10px; }
+    .tatus-modal-arrow-right { right: 10px; }
+
+    /* Gallery (libretas/samarretes) */
+    .gallery {
+        gap: 10px;
+        padding: 15px;
+    }
+    .gallery img {
+        height: 180px;
+    }
+
+    /* Graella de fotos: 2 per fila */
+    .grid-fotos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .grid-fotos.grid-cartells {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Visor al mòbil: foto a tota pantalla i botons petits */
+    .visor-contingut { padding: 60px 8px; }
+    .visor-tancar { top: 10px; right: 10px; }
+    .visor-tancar img { width: 44px; height: 44px; }
+    .visor-fletxa { top: auto; bottom: 6px; transform: none; }
+    .visor-fletxa img { width: 40px; height: 40px; }
+    .visor-ant { left: 10px; }
+    .visor-seg { right: 10px; }
+
+    /* Back button */
+    .back-button svg {
+        width: 40px;
+        height: 40px;
+    }
+    .back-button {
+        margin: 15px;
+    }
+
+    /* Footer */
+    footer {
+        font-size: 0.75em;
+        padding: 10px 0;
+    }
+
+    /* H1 headings */
+    h1 {
+        font-size: 1.6em;
+        margin-top: 70px;
+    }
+
+    /* Title video */
+    .tatus-title-video {
+        padding-top: 60px;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    /* Even smaller menu icon */
+    .menu-icon {
+        width: 2cm;
+        height: 2cm;
+        top: 8px;
+        left: 8px;
+    }
+
+    /* Modal arrows smaller */
+    .tatus-modal-arrow {
+        width: 44px;
+        height: 44px;
+    }
+    .tatus-modal-arrow img {
+        width: 24px;
+        height: 24px;
+    }
+    .tatus-modal-arrow-left { left: 6px; }
+    .tatus-modal-arrow-right { right: 6px; }
+
+    /* Modal close */
+    .tatus-modal-close img,
+    .modal-close img {
+        width: 40px;
+        height: 40px;
+    }
+    .tatus-modal-close {
+        top: 10px;
+        right: 10px;
+    }
+    .modal-close {
+        top: 8px;
+        right: 10px;
+    }
+
+    /* Gallery (libretas/samarretes): 2 columns */
+    .gallery {
+        gap: 6px;
+        padding: 10px;
+    }
+    .gallery img {
+        height: 140px;
+    }
+
+    /* Side menu full width on small phones */
+    .side-menu a {
+        font-size: 18px;
+        padding: 8px 12px;
+    }
+
+    /* Footer */
+    footer {
+        font-size: 0.7em;
+        padding: 8px 5px;
+    }
+
+    /* H1 headings */
+    h1 {
+        font-size: 1.3em;
+        margin-top: 60px;
+    }
+
+    /* Back button */
+    .back-button svg {
+        width: 32px;
+        height: 32px;
+    }
+    .back-button {
+        margin: 10px;
+        padding: 8px;
+    }
+
+    /* Title video */
+    .tatus-title-video {
+        padding-top: 50px;
+        min-height: 80px;
+    }
+    .tatus-title-video video,
+.tatus-title-video img {
+        max-width: 90%;
+    }
+}
+/* ===== Icones d'Instagram i correu (cantonada de dalt a la dreta) =====
+   Es queden a dalt de la pàgina (no baixen amb l'scroll, el menú sí) */
+.xarxes {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    z-index: 1001;
+    display: flex;
+    gap: 14px;
+}
+.xarxes a {
+    display: block;
+    width: 46px;
+    height: 46px;
+    color: #111;
+    transition: transform 0.15s;
+}
+.xarxes a:hover { transform: rotate(-8deg) scale(1.12); }
+.xarxes a:nth-child(2):hover { transform: rotate(8deg) scale(1.12); }
+.xarxes svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.xarxes svg .ple { fill: currentColor; stroke: none; }
+.xarxes img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 768px) {
+    .xarxes { top: 18px; right: 16px; gap: 10px; }
+    .xarxes a { width: 36px; height: 36px; }
+}
+
+/* Avís quan es copia el correu */
+.avis-correu {
+    position: fixed;
+    left: 50%;
+    bottom: 70px;
+    transform: translate(-50%, 20px) rotate(-2deg);
+    background: #111;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    text-align: center;
+    padding: 14px 22px;
+    border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
+    z-index: 3000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.avis-correu.visible { opacity: 1; transform: translate(-50%, 0) rotate(-2deg); }
+
+/* Punt volat del menú (Il·lustracions): que es vegi i separi les eles */
+.punt-volat {
+    display: inline-block;
+    margin: 0 0.08em;
+    transform: scale(1.6);
+}
+
+/* ===== Mòbil: retocs generals ===== */
+@media (max-width: 768px) {
+    .logos-gallery { column-count: 3; }
+    /* el peu de pàgina va al final (no tapa les fotos) */
+    footer { position: static; }
+}
+@media (max-width: 480px) {
+    /* Llibretes: cada foto d'amplada sencera */
+    .gallery { gap: 12px; padding: 12px; max-width: 100%; }
+    .gallery img { width: 100%; height: auto; max-width: 520px; }
+    .logos-gallery { column-count: 2; column-gap: 6px; padding: 6px; }
+    .logos-gallery img { width: 100%; margin-bottom: 6px; }
 }

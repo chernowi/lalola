@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>lalola</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261219">
     <link rel="icon" href="lalola_blanco.png" type="image/png">
 
     <!-- === Open Graph meta tags for WhatsApp and other social media === -->
     <meta property="og:title" content="lalola!">
-    <meta property="og:description" content="La nueva y reluciente página de lola!">
+    <meta property="og:description" content="Tatus, llibretes, samarretes i calendaris de Lola Carandell">
     <meta property="og:image" content="https://lola.cat/lalola_fondo_blanco.png">
     <meta property="og:url" content="https://lola.cat/">
     <meta property="og:type" content="website">
@@ -20,31 +20,46 @@
 <body>
     <!-- Menú lateral funcional -->
     <div id="side-menu" class="side-menu">
-        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Close"></button>
+        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Tancar"></button>
         <nav>
-            <a href="index.html">Home</a>
-            <a href="tatus.html">Tatus</a>
-            <a href="libretas.html">Libretas</a>
-            <a href="samarretes.html">Samarretes</a>
+            <a href='/'>Inici</a>
+            <a href='/calendaris'>Calendaris</a>
+            <a href='/tatus'>Tatus</a>
+            <a href='/cartells'>Cartells</a>
+            <a href='/samarretes'>Samarretes</a>
+            <a href='/logos'>Logos</a>
+            <a href='/il-lustracions'>Conte il<span class="punt-volat">·</span>lustrat</a>
+            <a href='/libretas'>Llibretes</a>
         </nav>
     </div>
     <!-- Icono menú personalizado -->
     <div class="menu-icon" id="menu-icon">
-        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menu" draggable="false">
-        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menu" draggable="false">
-        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menu" draggable="false">
-        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menu" draggable="false">
+        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menú" draggable="false">
+        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menú" draggable="false">
+        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menú" draggable="false">
+        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menú" draggable="false">
     </div>
 
         <!-- (Eliminado menú lateral duplicado) -->
 
-    <div id="mainContent" class="main-content-index" style="display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;">
-        <video id="mainLogoVideo" src="images/home/gat animat.MP4" autoplay loop muted playsinline style="width:90vw;height:90vh;object-fit:contain;background:#ff3434;display:block;"></video>
+    <div id="mainContent" class="main-content-index portada">
+        <div class="portada-contingut">
+            <video id="mainLogoVideo" class="portada-gat" autoplay muted loop playsinline poster="images/home/gat-animat.webp" aria-label="Gat animat de la Lola">
+                <source src="images/home/gat animat.MP4" type="video/mp4">
+            </video>
+            <img class="portada-info-lola" src="images/home/info lola.png" alt="Informació sobre Lola Carandell">
+        </div>
+        <a aria-label='Calendari il·lustrat 2027, Psicodèlia: encarrega\'l' class='portada-banner' href='/calendaris'>
+            <picture>
+                <source srcset="images/home/banner-calendari-2027.jpg" media="(prefers-reduced-motion: reduce)">
+                <img src="images/home/banner-calendari-2027.webp" alt="Calendari il·lustrat 2027: Psicodèlia i sobretaula">
+            </picture>
+        </a>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261219"></script>
     <footer>
-        <p>&copy; 2025 Lalola. All rights reserved. <a href="copyright.html">Copyright Disclaimer</a></p>
+        <p>&copy; 2026 Lola Carandell (lalola). Tots els drets reservats. <a href='/copyright'>Avís de copyright</a></p>
     </footer>
 </body>
 </html>

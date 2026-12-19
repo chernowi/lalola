@@ -1,46 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tatus - Lalola</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261219">
     <link rel="icon" href="lalola_blanco.png" type="image/png">
 </head>
-<body style="background-color: #ff3434; display: block; text-align: center; overflow-y: auto;">
+<body style="display: block; text-align: center; overflow-y: auto;">
     <div id="side-menu" class="side-menu">
-        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Close"></button>
+        <button class="menu-close" id="menu-close"><img src="images/icons/close_icon.png" alt="Tancar"></button>
         <nav>
-            <a href="index.html">Home</a>
-            <a href="tatus.html">Tatus</a>
-            <a href="libretas.html">Libretas</a>
-            <a href="samarretes.html">Samarretes</a>
+            <a href='/'>Inici</a>
+            <a href='/calendaris'>Calendaris</a>
+            <a href='/tatus'>Tatus</a>
+            <a href='/cartells'>Cartells</a>
+            <a href='/samarretes'>Samarretes</a>
+            <a href='/logos'>Logos</a>
+            <a href='/il-lustracions'>Conte il<span class="punt-volat">·</span>lustrat</a>
+            <a href='/libretas'>Llibretes</a>
         </nav>
     </div>
 
+    <div class="xarxes">
+        <a href="https://www.instagram.com/holasoclalola_/" target="_blank" rel="noopener" aria-label="Instagram de la Lola (@holasoclalola_)"><img src="images/icons/lola/insta.png" alt="" draggable="false"></a>
+        <a href="mailto:lola.carandell@gmail.com" aria-label="Escriu un correu a la Lola"><img src="images/icons/lola/correu.png" alt="" draggable="false"></a>
+    </div>
+
     <div class="menu-icon" id="menu-icon">
-        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menu" draggable="false">
-        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menu" draggable="false">
-        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menu" draggable="false">
-        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menu" draggable="false">
+        <img class="menu-img-1" src="images/home/menu/icono menu 1.png" alt="Menú" draggable="false">
+        <img class="menu-img-2" src="images/home/menu/icono menu 2.png" alt="Menú" draggable="false">
+        <img class="menu-img-1-red" src="images/home/menu/icono menu 1 red.png" alt="Menú" draggable="false">
+        <img class="menu-img-2-red" src="images/home/menu/icono menu 2 red.png" alt="Menú" draggable="false">
     </div>
 
     <div class="main-content-tatus">
         <div class="tatus-title-video">
-            <video id="tatusTitleVideo" src="images/tatus/títol/títol tatus animat.MP4" autoplay loop muted playsinline></video>
+            <img id="tatusTitleVideo" src="images/tatus/titol/titol-tatus.webp" alt="Tatus">
         </div>
-        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="grid-fotos" id="galleryGrid"></div>
         <div id="tatusModal" class="tatus-modal" style="display:none;">
-            <span class="tatus-modal-close" id="tatusModalClose"><img src="images/icons/close_icon_red.png" alt="Close"></span>
-            <div class="tatus-modal-arrow tatus-modal-arrow-left" id="tatusModalArrowLeft" style="display:none;"><img src="images/icons/left_arrow_red.png" alt="Previous"></div>
-            <div class="tatus-modal-arrow tatus-modal-arrow-right" id="tatusModalArrowRight" style="display:none;"><img src="images/icons/right_arrow_red.png" alt="Next"></div>
+            <span class="tatus-modal-close" id="tatusModalClose"><img src="images/icons/close_icon_red.png" alt="Tancar"></span>
+            <div class="tatus-modal-arrow tatus-modal-arrow-left" id="tatusModalArrowLeft" style="display:none;"><img src="images/icons/left_arrow_red.png" alt="Anterior"></div>
+            <div class="tatus-modal-arrow tatus-modal-arrow-right" id="tatusModalArrowRight" style="display:none;"><img src="images/icons/right_arrow_red.png" alt="Següent"></div>
             <img class="tatus-modal-content" id="tatusModalImage" src="" alt="" style="display:none; max-width:90vw; max-height:90vh;">
             <video class="tatus-modal-content" id="tatusModalVideo" src="" controls style="display:none; max-width:90vw; max-height:90vh;"></video>
         </div>
     </div>
-    <script src="script.js?v=20260214"></script>
+    <script src="script.js?v=20261219"></script>
     <footer>
-        <p>&copy; 2025 Lalola. All rights reserved. <a href="copyright.html">Copyright Disclaimer</a></p>
+        <p>&copy; 2026 Lola Carandell (lalola). Tots els drets reservats. <a href='/copyright'>Avís de copyright</a></p>
     </footer>
 </body>
 </html>
