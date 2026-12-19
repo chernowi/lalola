@@ -222,6 +222,7 @@ a.cal-encarrega:hover { transform: rotate(-2deg) scale(1.05); }
     background: transparent;
 }
 .cal-gallery.cal-gallery-anys-2019 { grid-template-columns: repeat(5, 1fr); }
+.cal-gallery.cal-gallery-anys-2024 { grid-template-columns: repeat(5, 1fr); }
 
 /* --- Targetes --- */
 .cal-card {
@@ -332,8 +333,8 @@ a.cal-encarrega:hover { transform: rotate(-2deg) scale(1.05); }
 .cal-modal img#calModalImg {
     max-width: 92vw;
     max-height: 88vh;
-    background: #fff;
-    padding: 8px;
+    background: transparent;
+    padding: 0;
 }
 .cal-modal-close {
     position: absolute;
@@ -359,6 +360,7 @@ a.cal-encarrega:hover { transform: rotate(-2deg) scale(1.05); }
     .cal-gallery.cal-gallery-anys { grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .cal-gallery-anys-natural { gap: 0 !important; }
     .cal-gallery.cal-gallery-anys-2019 { grid-template-columns: repeat(4, 1fr); }
+    .cal-gallery.cal-gallery-anys-2024 { grid-template-columns: repeat(3, 1fr); }
     .cal-modal-close img { width: 44px; }
 }
 @media (max-width: 480px) {

@@ -61,6 +61,7 @@
 /* El vermell de la web: canviar-lo només aquí */
 :root {
     --vermell: #ff3434;
+    --groc-cartells: #ffc307;
 }
 html {
     background: var(--vermell);
@@ -73,6 +74,12 @@ body {
 html.pagina-logos,
 body.pagina-logos {
     background: #000;
+}
+.pagina-cartells {
+    background: var(--groc-cartells);
+}
+.pagina-cartells .tatus-title-video {
+    background: var(--groc-cartells);
 }
 .pagina-logos .tatus-title-video {
     background: #000;
@@ -118,6 +125,9 @@ body.pagina-logos {
     margin: 0 auto;
     display: block;
 }
+.tatus-title-video.titol-roba img {
+    max-width: 790px;
+}
 /* Portada: el gat al centre i, a la dreta i una mica més amunt, el banner del calendari (enllaç a Calendaris) */
 .portada {
     position: relative;
@@ -136,27 +146,28 @@ body.pagina-logos {
     flex-direction: column;
     align-items: center;
     width: min(90vw, 87.8vh);
+    transform: translateY(-3vh);
 }
 .portada-gat {
-    width: 100%;
+    width: 108%;
     height: auto;
     object-fit: contain;
     display: block;
 }
 .portada-info-lola {
     display: block;
-    width: 100%;
+    width: 96%;
     height: auto;
-    margin-top: -1.5vh;
+    margin-top: -3vh;
 }
 .portada-banner {
     position: absolute;
-    right: 5vw;
-    top: 14vh;
+    right: 3vw;
+    top: 8vh;
     display: block;
-    width: 29vw;
-    max-width: 460px;
-    min-width: 190px;
+    width: 24vw;
+    max-width: 380px;
+    min-width: 170px;
     animation: banner-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.6s both;
 }
 .portada-banner img {
@@ -176,8 +187,9 @@ body.pagina-logos {
 @media (max-width: 768px) {
     /* Al mòbil: el banner a dalt i el gat a sota, sense trepitjar-se */
     .portada { justify-content: center; gap: 2vh; min-height: 100svh; height: auto; padding: 70px 0 20px; }
-    .portada-banner { position: static; order: -1; width: 74vw; max-width: 360px; min-width: 0; }
+    .portada-banner { position: static; order: -1; width: 64vw; max-width: 320px; min-width: 0; margin-left: auto; margin-right: 5vw; }
     .portada-contingut { width: min(92vw, 53.8svh); }
+    .portada-gat { width: 100%; }
 }
 
 /* Vídeos amb fons vermell (gat de la portada, títol de Tatus).
@@ -578,23 +590,30 @@ body.pagina-logos {
     background-color: #111; /* Dark background for the menu */
     overflow-x: hidden; /* Disable horizontal scroll */
     transition: 0.3s; /* Animation for opening/closing */
-    padding-top: 60px; /* Space for content below menu icon */
+    padding-top: 112px;
 }
 
 .side-menu a {
+    display: flex;
+    justify-content: center;
     padding: 10px 15px;
     text-decoration: none;
-    font-size: 22px;
-    color: #818181;
+    transition: opacity 0.2s;
+}
+
+.side-menu a .menu-item-img {
     display: block;
-    transition: 0.2s;
-    text-align: center; /* Add this line */
+    width: auto;
+    height: 34px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(0.6);
+    transition: filter 0.2s;
 }
 
-.side-menu a:hover {
-    color: #f1f1f1;
+.side-menu a:hover .menu-item-img {
+    filter: brightness(0) invert(1);
 }
-
 .side-menu .home-icon-link {
     padding: 10px 15px; /* Consistent padding */
     display: flex; /* Align icon nicely if text were next to it */
@@ -814,6 +833,9 @@ footer a:hover {
         width: 48px;
         height: 48px;
     }
+    .side-menu {
+        padding-top: 88px;
+    }
 
     /* Modal adjustments */
     .tatus-modal-close img,
@@ -941,8 +963,10 @@ footer a:hover {
 
     /* Side menu full width on small phones */
     .side-menu a {
-        font-size: 18px;
         padding: 8px 12px;
+    }
+    .side-menu a .menu-item-img {
+        height: 28px;
     }
 
     /* Footer */
